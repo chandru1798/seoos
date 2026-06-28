@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Mastery Academy 2026</title>
+<style>
+:root {
+  --bg:#0a0a0f; --surface:#111118; --surface2:#1a1a24; --surface3:#22222f;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+  --text:#f0f0f8; --muted:#8888aa;
+  --accent:#6c63ff; --accent2:#00d4aa; --accent3:#ff6b6b; --accent4:#ffd166; --accent5:#06d6a0;
+  --g1:linear-gradient(135deg,#6c63ff,#00d4aa);
+  --g2:linear-gradient(135deg,#ff6b6b,#ffd166);
+  --g3:linear-gradient(135deg,#06d6a0,#6c63ff);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-brand{font-size:14px;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;margin-right:1.5rem;padding:1rem 0;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:12px;white-space:nowrap;padding:1rem .75rem;border-bottom:2px solid transparent;transition:color .2s}
+.nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
+
+/* HERO */
+.hero{padding:5rem 2rem 4rem;text-align:center;max-width:900px;margin:0 auto}
+.hero-badge{display:inline-block;background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);color:#9b94ff;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.15;margin-bottom:1rem;background:linear-gradient(135deg,#fff 0%,#a8a3ff 50%,#00d4aa 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:650px;margin:0 auto 2rem}
+.hero-stats{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border)}
+.hero-stat .num{font-size:2rem;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat .label{font-size:12px;color:var(--muted)}
+
+/* SECTION */
+.section{max-width:1100px;margin:0 auto;padding:4rem 2rem;border-top:1px solid var(--border)}
+.section-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:2.5rem}
+.section-num{font-size:11px;font-weight:700;color:var(--accent);background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.25);padding:4px 10px;border-radius:6px;white-space:nowrap;margin-top:4px}
+.section h2{font-size:1.8rem;font-weight:700;line-height:1.25}
+.section-header p,.section > p{color:var(--muted);margin-top:.25rem}
+
+/* GRIDS */
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.card-a1{border-left:3px solid var(--accent)} .card-a2{border-left:3px solid var(--accent2)}
+.card-a3{border-left:3px solid var(--accent3)} .card-a4{border-left:3px solid var(--accent4)}
+.card-a5{border-left:3px solid var(--accent5)}
+.card h3{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.card p,.card ul{font-size:13px;color:var(--muted)}
+.card ul{padding-left:1.2rem}.card ul li{margin-bottom:4px}
+
+/* ICON */
+.icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:.75rem}
+.ip{background:rgba(108,99,255,.15)}.it{background:rgba(0,212,170,.15)}
+.ir{background:rgba(255,107,107,.15)}.iy{background:rgba(255,209,102,.15)}.ig{background:rgba(6,214,160,.15)}
+
+/* CHECKLIST */
+.checklist{list-style:none;padding:0}
+.checklist li{display:flex;gap:.75rem;align-items:flex-start;font-size:13px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:color .15s}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{content:'☐';color:var(--accent);font-size:16px;line-height:1.2;flex-shrink:0}
+.checklist li.done{color:var(--accent5);text-decoration:line-through}
+.checklist li.done::before{content:'☑';color:var(--accent5)}
+
+/* TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem}
+.tag{font-size:11px;padding:3px 10px;border-radius:100px;background:var(--surface3);color:var(--muted);border:1px solid var(--border)}
+.ta{background:rgba(108,99,255,.1);color:#9b94ff;border-color:rgba(108,99,255,.2)}
+.tg{background:rgba(6,214,160,.1);color:#06d6a0;border-color:rgba(6,214,160,.2)}
+.tr{background:rgba(255,107,107,.1);color:#ff8080;border-color:rgba(255,107,107,.2)}
+.ty{background:rgba(255,209,102,.1);color:#ffd166;border-color:rgba(255,209,102,.2)}
+.tt{background:rgba(0,212,170,.1);color:#00d4aa;border-color:rgba(0,212,170,.2)}
+
+/* TABS */
+.tabs{border-bottom:1px solid var(--border);margin-bottom:1.5rem;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:.75rem 1.25rem;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s;background:none;border-top:none;border-left:none;border-right:none}
+.tab:hover{color:var(--text)}.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-content{display:none}.tab-content.active{display:block}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.tl-item{position:relative;margin-bottom:2rem;padding-left:1rem}
+.tl-item::before{content:'';position:absolute;left:-1.6rem;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.tl-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.25rem}
+.tl-item h4{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.tl-item p,.tl-item ul{font-size:13px;color:var(--muted)}.tl-item ul{padding-left:1.2rem}.tl-item ul li{margin-bottom:4px}
+
+/* SKILL BARS */
+.skill-bar{margin:.75rem 0}
+.skill-bar .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px}
+.skill-bar .bar{height:6px;background:var(--surface3);border-radius:100px;overflow:hidden}
+.skill-bar .fill{height:100%;background:var(--g1);border-radius:100px;width:0;transition:width 1.2s ease}
+
+/* ALERT */
+.alert{padding:1rem 1.25rem;border-radius:10px;margin:1rem 0;font-size:13px}
+.alert-tip{background:rgba(6,214,160,.08);border-left:3px solid var(--accent5)}
+.alert-warn{background:rgba(255,209,102,.08);border-left:3px solid var(--accent4)}
+.alert-info{background:rgba(108,99,255,.08);border-left:3px solid var(--accent)}
+.alert strong{font-weight:600}
+
+/* METRIC */
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin:1rem 0}
+.metric-card{background:var(--surface2);border-radius:10px;padding:1rem;text-align:center;border:1px solid var(--border)}
+.metric-val{font-size:1.6rem;font-weight:800}
+.metric-label{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* AUDIT TABLE */
+.audit-table{width:100%;border-collapse:collapse;font-size:13px}
+.audit-table thead tr{border-bottom:1px solid var(--border2)}
+.audit-table th{text-align:left;padding:8px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.audit-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top}
+.audit-table tr:hover td{background:var(--surface2)}
+.audit-table td:first-child{color:var(--accent);font-family:monospace;font-weight:700;width:32px}
+.audit-table td:nth-child(2){color:var(--text)}
+.sb{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700}
+.sh{background:rgba(255,107,107,.15);color:#ff8080}
+.sm{background:rgba(255,209,102,.15);color:#ffd166}
+.sl{background:rgba(6,214,160,.15);color:#06d6a0}
+
+/* MODULE CARDS */
+.module-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:.75rem;transition:border-color .2s}
+.module-card:hover{border-color:var(--border2)}
+.mod-head{display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;cursor:pointer;user-select:none;flex-wrap:wrap}
+.mod-num{font-size:11px;font-weight:700;color:var(--accent);background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.2);padding:2px 8px;border-radius:4px;font-family:monospace;flex-shrink:0}
+.mod-title{font-weight:600;font-size:.95rem;flex:1}
+.mod-badges{display:flex;gap:.4rem;margin-left:auto;flex-wrap:wrap;align-items:center}
+.diff{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;text-transform:uppercase}
+.d-beg{background:rgba(6,214,160,.12);color:#06d6a0}
+.d-int{background:rgba(255,209,102,.12);color:#ffd166}
+.d-adv{background:rgba(255,107,107,.12);color:#ff8080}
+.d-exp{background:rgba(108,99,255,.12);color:#9b94ff}
+.mod-hrs{font-size:11px;color:var(--muted);font-family:monospace}
+.mod-chev{color:var(--muted);transition:transform .25s;flex-shrink:0}
+.module-card.open .mod-chev{transform:rotate(180deg)}
+.mod-prog{height:3px;background:var(--surface3)}
+.mod-prog-fill{height:100%;background:var(--g1);transition:width .4s}
+.mod-body{display:none;padding:1.25rem;border-top:1px solid var(--border);flex-direction:column;gap:1rem}
+.module-card.open .mod-body{display:flex}
+.mod-desc{font-size:13px;color:var(--muted);line-height:1.7}
+.mod-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.mod-detail{background:var(--surface2);border-radius:8px;padding:.75rem}
+.mod-detail h5{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.4rem}
+.mod-detail p,.mod-detail ul{font-size:12px;color:var(--muted);line-height:1.6}
+.mod-detail ul{list-style:none;padding:0}
+.mod-detail ul li::before{content:'→ ';color:var(--accent)}
+.mod-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* QUIZ MODAL */
+.quiz-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.quiz-ov.open{display:flex}
+.quiz-box{background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:2rem;max-width:560px;width:100%;position:relative;max-height:90vh;overflow-y:auto}
+.quiz-x{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.quiz-x:hover{background:rgba(255,107,107,.2);color:#ff8080}
+.quiz-q{font-size:1rem;font-weight:500;margin-bottom:1rem;line-height:1.6}
+.quiz-opts{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+.quiz-opt{padding:.65rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;text-align:left;color:var(--text);transition:all .15s;width:100%}
+.quiz-opt:hover{border-color:var(--accent);background:rgba(108,99,255,.08)}
+.quiz-opt.correct{border-color:var(--accent5)!important;background:rgba(6,214,160,.1)!important;color:var(--accent5)!important}
+.quiz-opt.wrong{border-color:var(--accent3)!important;background:rgba(255,107,107,.1)!important;color:#ff8080!important}
+.quiz-result{padding:.75rem 1rem;border-radius:8px;font-size:13px;margin-bottom:1rem;line-height:1.6}
+.quiz-result.ok{background:rgba(6,214,160,.1);border-left:3px solid var(--accent5)}
+.quiz-result.bad{background:rgba(255,107,107,.1);border-left:3px solid var(--accent3)}
+
+/* INTERVIEW */
+.int-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem}
+.int-meta{display:flex;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap}
+.int-lv,.int-cat{font-size:11px;font-weight:600;padding:2px 10px;border-radius:100px}
+.int-lv{background:rgba(108,99,255,.12);color:#9b94ff}
+.int-cat{background:rgba(0,212,170,.1);color:#00d4aa}
+.int-q{font-size:1rem;font-weight:500;line-height:1.65;margin-bottom:1rem}
+.int-ans{background:var(--surface2);border-radius:8px;padding:1rem;font-size:13px;color:var(--muted);line-height:1.7;border-left:3px solid var(--accent5);display:none;margin-bottom:1rem}
+.int-ans.show{display:block}
+
+/* GEO */
+.geo-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.geo-head{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.geo-icon{font-size:1.6rem}
+.geo-name{font-weight:700;font-size:.95rem;flex:1}
+.geo-pct{font-family:monospace;font-size:.85rem;color:var(--accent2)}
+.geo-bar{height:4px;background:var(--surface3);border-radius:100px;overflow:hidden;margin-bottom:.75rem}
+.geo-bar-fill{height:100%;background:var(--g1);border-radius:100px;transition:width .5s}
+
+/* TOOLS */
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;gap:.75rem}
+.tool-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.tool-head{display:flex;gap:.75rem;align-items:flex-start}
+.tool-icon{font-size:2rem;flex-shrink:0}
+.tool-name{font-weight:700;font-size:.95rem}
+.tool-cat{font-size:11px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.tool-desc{font-size:13px;color:var(--muted);line-height:1.6}
+.tool-ftrs{display:flex;flex-wrap:wrap;gap:.35rem}
+.tool-tag{font-size:11px;padding:2px 8px;background:var(--surface3);border-radius:100px;color:var(--muted);border:1px solid var(--border)}
+.prof-row{display:flex;align-items:center;gap:.5rem}
+.prof-lbl{font-size:11px;color:var(--muted)}
+.pdots{display:flex;gap:3px}
+.pdot{width:11px;height:11px;border-radius:50%;background:var(--surface3);cursor:pointer;border:1px solid var(--border);transition:background .15s}
+.pdot.lit{background:var(--accent)}
+
+/* PORTFOLIO */
+.pf-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;gap:.5rem}
+.pf-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.pf-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);background:rgba(108,99,255,.1);padding:2px 8px;border-radius:100px;align-self:flex-start;border:1px solid rgba(108,99,255,.2)}
+.pf-title{font-weight:600;font-size:.95rem}
+.pf-desc{font-size:13px;color:var(--muted)}
+.pf-date{font-size:11px;color:var(--muted);font-family:monospace}
+
+/* KANBAN */
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.k-col{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.k-head{padding:.75rem 1rem;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.k-pending{background:rgba(255,209,102,.1);color:#ffd166}
+.k-inprogress{background:rgba(108,99,255,.12);color:#9b94ff}
+.k-done{background:rgba(6,214,160,.1);color:#06d6a0}
+.k-body{padding:.75rem;display:flex;flex-direction:column;gap:.5rem;min-height:100px}
+.k-item{background:var(--surface2);border-radius:8px;padding:.75rem;border:1px solid var(--border)}
+.k-item-title{font-size:13px;font-weight:600;margin-bottom:.2rem}
+.k-item-meta{font-size:11px;color:var(--muted)}
+.k-empty{font-size:12px;color:var(--muted);text-align:center;padding:.75rem 0}
+
+/* POMODORO */
+.pomo-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.pomo-modes{display:flex;gap:.4rem}
+.pomo-btn{padding:.35rem .85rem;font-size:12px;background:var(--surface2);border:1px solid var(--border);border-radius:100px;color:var(--muted);cursor:pointer;transition:all .15s}
+.pomo-btn.active{background:rgba(108,99,255,.15);color:#9b94ff;border-color:rgba(108,99,255,.3)}
+.pomo-circle{position:relative;width:160px;height:160px}
+.pomo-svg{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pomo-bg{fill:none;stroke:var(--surface3);stroke-width:7}
+.pomo-prog{fill:none;stroke:url(#pg);stroke-width:7;stroke-dasharray:452.4;stroke-dashoffset:0;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.pomo-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;font-family:monospace}
+.pomo-ctrls{display:flex;gap:.5rem}
+
+/* BADGES */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.75rem}
+.badge-item{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.85rem;text-align:center;cursor:default}
+.badge-item.earned{border-color:var(--accent);background:rgba(108,99,255,.1);box-shadow:0 0 16px rgba(108,99,255,.2)}
+.badge-item:not(.earned){filter:grayscale(.8);opacity:.45}
+.badge-icon{font-size:1.8rem;margin-bottom:.35rem}
+.badge-name{font-size:11px;font-weight:600;color:var(--muted)}
+.badge-item.earned .badge-name{color:#9b94ff}
+
+/* ACTIVITY */
+.act-list{display:flex;flex-direction:column;gap:.4rem;max-height:260px;overflow-y:auto}
+.act-item{display:flex;gap:.6rem;align-items:flex-start;font-size:13px;color:var(--muted);padding:.4rem 0;border-bottom:1px solid var(--border)}
+.act-item:last-child{border:none}
+.act-time{margin-left:auto;font-size:11px;color:var(--muted);font-family:monospace;white-space:nowrap;opacity:.6}
+
+/* XP BAR */
+.xp-wrap{background:var(--surface2);border-radius:10px;padding:1rem;border:1px solid var(--border)}
+.xp-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:.5rem}
+.xp-track{height:8px;background:var(--surface3);border-radius:100px;overflow:hidden}
+.xp-fill{height:100%;background:var(--g1);border-radius:100px;transition:width .8s ease}
+
+/* PROGRESS BAR */
+.prog-bar{height:5px;background:var(--surface3);border-radius:100px;overflow:hidden;margin:.5rem 0}
+.prog-fill{height:100%;background:var(--g1);border-radius:100px;transition:width .6s}
+
+/* CHART */
+.chart-wrap{background:var(--surface2);border-radius:10px;padding:1rem;border:1px solid var(--border)}
+.chart-wrap h4{font-size:13px;font-weight:600;margin-bottom:.75rem}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid transparent;text-decoration:none;font-family:inherit}
+.btn-p{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-p:hover{filter:brightness(1.15)}
+.btn-s{background:var(--surface2);color:var(--text);border-color:var(--border)}.btn-s:hover{border-color:var(--border2)}
+.btn-g{background:none;border-color:var(--border);color:var(--muted)}.btn-g:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:.3rem .7rem;font-size:12px}
+.btn-complete{background:rgba(6,214,160,.12);color:#06d6a0;border-color:rgba(6,214,160,.25)}.btn-complete:hover{background:rgba(6,214,160,.25)}
+.btn-quiz{background:rgba(108,99,255,.12);color:#9b94ff;border-color:rgba(108,99,255,.25)}.btn-quiz:hover{background:rgba(108,99,255,.25)}
+.btn-danger{background:rgba(255,107,107,.12);color:#ff8080;border-color:rgba(255,107,107,.25)}.btn-danger:hover{background:rgba(255,107,107,.25)}
+
+/* FORM */
+.form-group{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.75rem}
+.form-group label{font-size:12px;color:var(--muted);font-weight:500}
+.fi,.fs,.ft{padding:.5rem .75rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;font-family:inherit;outline:none;transition:border-color .15s;width:100%}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--accent)}
+.ft{resize:vertical;min-height:100px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem}
+
+/* TOGGLE */
+.toggle{width:42px;height:22px;background:var(--surface3);border:1px solid var(--border);border-radius:100px;cursor:pointer;position:relative;transition:background .2s;padding:0;flex-shrink:0}
+.toggle.on{background:var(--accent);border-color:var(--accent)}
+.toggle-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform .2s}
+.toggle.on .toggle-knob{transform:translateX(20px)}
+
+/* SETTING ROW */
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--border);gap:1rem;flex-wrap:wrap;font-size:14px}
+.setting-row:last-child{border:none}
+
+/* GRADIENTS text */
+.g1t{background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.g2t{background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.g3t{background:var(--g3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* CONFIRM MODAL */
+.conf-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:400;align-items:center;justify-content:center;padding:1rem}
+.conf-ov.open{display:flex}
+.conf-box{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:2rem;max-width:340px;width:100%;text-align:center}
+.conf-box p{font-size:.95rem;color:var(--muted);margin-bottom:1.5rem}
+.conf-btns{display:flex;gap:.75rem;justify-content:center}
+
+/* TOAST */
+.toasts{position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;display:flex;flex-direction:column;gap:.4rem;pointer-events:none}
+.toast{padding:.65rem 1.1rem;border-radius:8px;font-size:13px;font-weight:500;pointer-events:auto;animation:tIn .3s ease,tOut .4s ease 2.8s forwards;max-width:300px}
+.ts{background:rgba(6,214,160,.9);color:#000} .ti{background:rgba(108,99,255,.95);color:#fff}
+.tw{background:rgba(255,209,102,.9);color:#000} .te{background:rgba(255,107,107,.9);color:#fff}
+@keyframes tIn{from{transform:translateX(120%);opacity:0}to{transform:none;opacity:1}}
+@keyframes tOut{from{opacity:1}to{opacity:0;transform:translateX(120%)}}
+
+/* HIDDEN */
+.hidden{display:none!important}
+
+/* FOOTER */
+.footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);color:var(--muted);font-size:13px;max-width:1100px;margin:0 auto}
+
+@media(max-width:640px){
+  .hero{padding:3rem 1.25rem 2.5rem}.section{padding:2.5rem 1.25rem}
+  .hero h1{font-size:1.8rem}.nav{padding:0 1rem}.kanban{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">⚡ SEO Mastery Academy</div>
+  <a href="#overview">Dashboard</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#planner">Planner</a>
+  <a href="#assignments">Assignments</a>
+  <a href="#interview">Interview</a>
+  <a href="#audit">Audit</a>
+  <a href="#geo">GEO & AEO</a>
+  <a href="#tools">Tools</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#analytics">Analytics</a>
+  <a href="#settings">Settings</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🎓 SEO Analyst → Technical SEO & GEO/AEO Expert</div>
+  <h1>SEO Mastery<br>Academy 2026</h1>
+  <p>Your complete operating system for mastering modern SEO — from crawling fundamentals to AI-powered search, Python automation, and enterprise strategy.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num" id="heroXP">0</div><div class="label">XP Points</div></div>
+    <div class="hero-stat"><div class="num" id="heroMod">0/28</div><div class="label">Modules Done</div></div>
+    <div class="hero-stat"><div class="num" id="heroStreak">0</div><div class="label">Day Streak 🔥</div></div>
+    <div class="hero-stat"><div class="num" id="heroPct">0%</div><div class="label">Overall Progress</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     01 — DASHBOARD
+══════════════════════════════════════ -->
+<div class="section" id="overview">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div><h2>Learning <span class="g1t">Dashboard</span></h2><p>Track XP, streak, goals, and achievements.</p></div>
+  </div>
+
+  <div class="xp-wrap" style="margin-bottom:1rem">
+    <div class="xp-head"><span>Level <strong id="lvNum">1</strong></span><span id="xpLbl">0 / 100 XP to next level</span></div>
+    <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="metric-grid" style="margin-bottom:1.5rem">
+    <div class="metric-card"><div class="metric-val g1t" id="sXP">0</div><div class="metric-label">Total XP</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:#06d6a0" id="sMod">0</div><div class="metric-label">Modules Complete</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:#ffd166" id="sStreak">0</div><div class="metric-label">Day Streak</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:#ff8080" id="sPomo">0</div><div class="metric-label">Pomodoros</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:#9b94ff" id="sAudit">0%</div><div class="metric-label">Audit Complete</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:#00d4aa" id="sGEO">0%</div><div class="metric-label">GEO Coverage</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+        <h3>📅 Daily Goals</h3><button class="btn btn-g btn-sm" id="addDG">+ Add</button>
+      </div>
+      <div id="dgForm" style="display:none;gap:.4rem;margin-bottom:.75rem;flex-wrap:wrap">
+        <input type="text" class="fi" id="dgInput" placeholder="New daily goal…" style="flex:1;min-width:140px" maxlength="100"/>
+        <button class="btn btn-p btn-sm" id="saveDG">Save</button>
+      </div>
+      <ul class="checklist" id="dgList"><li style="cursor:default;color:var(--muted);border:none">No goals yet.</li></ul>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+        <h3>📆 Weekly Goals</h3><button class="btn btn-g btn-sm" id="addWG">+ Add</button>
+      </div>
+      <div id="wgForm" style="display:none;gap:.4rem;margin-bottom:.75rem;flex-wrap:wrap">
+        <input type="text" class="fi" id="wgInput" placeholder="New weekly goal…" style="flex:1;min-width:140px" maxlength="100"/>
+        <button class="btn btn-p btn-sm" id="saveWG">Save</button>
+      </div>
+      <ul class="checklist" id="wgList"><li style="cursor:default;color:var(--muted);border:none">No goals yet.</li></ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h3 style="margin-bottom:1rem">🏆 Achievement Badges</h3>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h3 style="margin-bottom:.75rem">⚡ Recent Activity</h3>
+    <div class="act-list" id="actList"><div style="font-size:13px;color:var(--muted);text-align:center;padding:.75rem">No activity yet — start learning!</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     02 — ROADMAP
+══════════════════════════════════════ -->
+<div class="section" id="roadmap">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div><h2>Learning <span class="g2t">Roadmap</span></h2><p>28 modules — SEO fundamentals to GEO, AEO, Python, automation, and enterprise. Click any module to expand.</p></div>
+  </div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem">
+    <input type="text" class="fi" id="modSearch" placeholder="🔍 Search modules…" style="max-width:260px"/>
+    <select class="fs" id="modFilter" style="max-width:180px">
+      <option value="all">All Levels</option>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+      <option value="expert">Expert</option>
+    </select>
+  </div>
+  <div id="modList"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     03 — PLANNER
+══════════════════════════════════════ -->
+<div class="section" id="planner">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div><h2>Daily <span class="g3t">Planner</span></h2><p>Pomodoro timer, task list, notes, and daily checklist.</p></div>
+  </div>
+  <div class="grid g2" style="align-items:start">
+    <div class="card">
+      <h3 style="margin-bottom:1rem">🍅 Pomodoro Timer</h3>
+      <div class="pomo-wrap">
+        <div class="pomo-modes">
+          <button class="pomo-btn active" data-dur="1500">Work 25m</button>
+          <button class="pomo-btn" data-dur="300">Break 5m</button>
+          <button class="pomo-btn" data-dur="900">Long 15m</button>
+        </div>
+        <div class="pomo-circle">
+          <svg class="pomo-svg" viewBox="0 0 160 160">
+            <defs><linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6c63ff"/><stop offset="100%" stop-color="#00d4aa"/></linearGradient></defs>
+            <circle cx="80" cy="80" r="72" class="pomo-bg"/>
+            <circle cx="80" cy="80" r="72" class="pomo-prog" id="pomoProg"/>
+          </svg>
+          <div class="pomo-time" id="pomoTime">25:00</div>
+        </div>
+        <div class="pomo-ctrls">
+          <button class="btn btn-p" id="pomoStart">▶ Start</button>
+          <button class="btn btn-s" id="pomoReset">↺ Reset</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);text-align:center">Sessions: <strong id="pomoCount" style="color:var(--accent)">0</strong> · Focus: <strong id="pomoFocus" style="color:var(--accent2)">0m</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+        <h3>📌 Today's Tasks</h3><button class="btn btn-g btn-sm" id="addTask">+ Add</button>
+      </div>
+      <div id="taskForm" style="display:none;flex-direction:column;gap:.4rem;margin-bottom:.75rem">
+        <input type="text" class="fi" id="taskInput" placeholder="Task description…" maxlength="120"/>
+        <div style="display:flex;gap:.4rem">
+          <select class="fs" id="taskPri" style="flex:1">
+            <option value="high">🔴 High</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+          <button class="btn btn-p btn-sm" id="saveTask">Save</button>
+        </div>
+      </div>
+      <div id="taskList"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+        <h3>📝 Notes</h3><button class="btn btn-g btn-sm" id="clearNotes">Clear</button>
+      </div>
+      <textarea class="ft" id="plannerNotes" style="min-height:160px" placeholder="Jot down insights, URLs, key takeaways…"></textarea>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:.75rem">✅ Daily Checklist</h3>
+      <ul class="checklist" id="dailyCL">
+        <li data-key="dc1">Review yesterday's notes</li>
+        <li data-key="dc2">Complete 1 module lesson</li>
+        <li data-key="dc3">Take a quiz</li>
+        <li data-key="dc4">Practice with an SEO tool</li>
+        <li data-key="dc5">Write 1 SEO insight or note</li>
+        <li data-key="dc6">Check Google Search Console</li>
+        <li data-key="dc7">Engage with SEO community</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     04 — ASSIGNMENTS
+══════════════════════════════════════ -->
+<div class="section" id="assignments">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div><h2>Assignment <span class="g1t">Tracker</span></h2><p>Track work across all modules — pending, in progress, and completed.</p></div>
+  </div>
+  <div style="margin-bottom:1rem"><button class="btn btn-p" id="addAsgBtn">+ New Assignment</button></div>
+  <div class="card hidden" id="asgForm" style="margin-bottom:1rem">
+    <h3 style="margin-bottom:.75rem">New Assignment</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Title</label><input type="text" class="fi" id="asgTitle" placeholder="Assignment title"/></div>
+      <div class="form-group"><label>Module</label><input type="text" class="fi" id="asgMod" placeholder="e.g. Technical SEO"/></div>
+      <div class="form-group"><label>Due Date</label><input type="date" class="fi" id="asgDue"/></div>
+      <div class="form-group"><label>Status</label><select class="fs" id="asgStatus"><option value="pending">Pending</option><option value="inprogress">In Progress</option><option value="done">Completed</option></select></div>
+      <div class="form-group"><label>Score %</label><input type="number" class="fi" id="asgScore" min="0" max="100" placeholder="—"/></div>
+      <div class="form-group"><label>Feedback</label><input type="text" class="fi" id="asgFeedback" placeholder="Optional…"/></div>
+    </div>
+    <div style="display:flex;gap:.5rem"><button class="btn btn-p" id="saveAsg">Save</button><button class="btn btn-s" id="cancelAsg">Cancel</button></div>
+  </div>
+  <div class="kanban">
+    <div class="k-col"><div class="k-head k-pending">⏳ Pending</div><div class="k-body" id="kb-pending"><div class="k-empty">No assignments</div></div></div>
+    <div class="k-col"><div class="k-head k-inprogress">🔄 In Progress</div><div class="k-body" id="kb-inprogress"><div class="k-empty">No assignments</div></div></div>
+    <div class="k-col"><div class="k-head k-done">✅ Completed</div><div class="k-body" id="kb-done"><div class="k-empty">No assignments</div></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     05 — INTERVIEW
+══════════════════════════════════════ -->
+<div class="section" id="interview">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div><h2>Mock <span class="g2t">Interview</span></h2><p>Random SEO questions from beginner to enterprise level. Show answer and score yourself.</p></div>
+  </div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem">
+    <select class="fs" id="intLv" style="max-width:170px">
+      <option value="all">All Levels</option><option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="enterprise">Enterprise</option>
+    </select>
+    <select class="fs" id="intCat" style="max-width:180px">
+      <option value="all">All Categories</option><option value="technical">Technical SEO</option>
+      <option value="onpage">On-Page</option><option value="offpage">Off-Page</option>
+      <option value="geo">GEO / AEO</option><option value="strategy">Strategy</option><option value="tools">Tools</option>
+    </select>
+    <button class="btn btn-p" id="genQ">🎲 New Question</button>
+  </div>
+  <div class="int-card" id="intCard">
+    <div class="int-meta"><span class="int-lv" id="qLv">—</span><span class="int-cat" id="qCat">—</span></div>
+    <div class="int-q" id="intQ">Click "New Question" to start your mock interview session.</div>
+    <button class="btn btn-s" id="showAns" style="display:none">👁 Show Answer</button>
+    <div class="int-ans" id="intAns"></div>
+    <div id="scoreSection" style="display:none">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:.5rem">How well did you answer?</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+        <button class="btn btn-g btn-sm sc-btn" data-s="1">😕 Missed</button>
+        <button class="btn btn-g btn-sm sc-btn" data-s="2">🤔 Partial</button>
+        <button class="btn btn-g btn-sm sc-btn" data-s="3">😊 Good</button>
+        <button class="btn btn-g btn-sm sc-btn" data-s="4">🎉 Nailed it!</button>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <h3 style="margin-bottom:.75rem">📊 Score History</h3>
+    <div id="intHistory" style="display:flex;flex-direction:column;gap:.4rem;max-height:220px;overflow-y:auto">
+      <div style="font-size:13px;color:var(--muted);text-align:center;padding:.5rem">No questions answered yet.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     06 — AUDIT
+══════════════════════════════════════ -->
+<div class="section" id="audit">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div><h2>Technical SEO <span class="g3t">Audit Checklist</span></h2><p>Click each item to mark complete. Progress saved automatically.</p></div>
+  </div>
+  <div class="card" style="margin-bottom:1.25rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <div style="font-weight:600;font-size:14px">Audit Progress</div>
+      <div style="font-family:monospace;font-size:13px;color:var(--accent2)"><span id="auditDone">0</span> / <span id="auditTotal">0</span></div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="auditProg" style="width:0%"></div></div>
+  </div>
+  <div class="grid g2" id="auditGrid"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     07 — GEO & AEO
+══════════════════════════════════════ -->
+<div class="section" id="geo">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div><h2>GEO &amp; AEO <span class="g1t">Hub</span></h2><p>Optimize for ChatGPT, Google AI Overviews, Gemini, Claude, Perplexity, and Microsoft Copilot.</p></div>
+  </div>
+  <div class="metric-grid" style="margin-bottom:1.5rem">
+    <div class="metric-card"><div class="metric-val" style="color:var(--accent2)" id="gDone">0</div><div class="metric-label">Tasks Done</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:var(--muted)" id="gTotal">0</div><div class="metric-label">Total Tasks</div></div>
+    <div class="metric-card"><div class="metric-val g1t" id="gPct">0%</div><div class="metric-label">AI Coverage</div></div>
+  </div>
+  <div class="grid g2" id="geoGrid"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     08 — TOOLS
+══════════════════════════════════════ -->
+<div class="section" id="tools">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div><h2>SEO Tools <span class="g2t">Library</span></h2><p>Set your proficiency level for each tool. Track what you've mastered.</p></div>
+  </div>
+  <div class="grid g3" id="toolsGrid"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     09 — PORTFOLIO
+══════════════════════════════════════ -->
+<div class="section" id="portfolio">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div><h2>SEO <span class="g3t">Portfolio</span></h2><p>Store audits, case studies, certificates, reports, and resume links.</p></div>
+  </div>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+    <button class="btn btn-p" id="addPF">+ Add Item</button>
+    <div style="display:flex;gap:.3rem;flex-wrap:wrap">
+      <button class="btn btn-g btn-sm pf-f active" data-f="all">All</button>
+      <button class="btn btn-g btn-sm pf-f" data-f="audit">Audits</button>
+      <button class="btn btn-g btn-sm pf-f" data-f="case-study">Case Studies</button>
+      <button class="btn btn-g btn-sm pf-f" data-f="report">Reports</button>
+      <button class="btn btn-g btn-sm pf-f" data-f="certificate">Certificates</button>
+      <button class="btn btn-g btn-sm pf-f" data-f="resume">Resume</button>
+    </div>
+  </div>
+  <div class="card hidden" id="pfForm" style="margin-bottom:1rem">
+    <h3 style="margin-bottom:.75rem">Add Portfolio Item</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Title</label><input type="text" class="fi" id="pfTitle" placeholder="e.g. E-commerce SEO Audit"/></div>
+      <div class="form-group"><label>Type</label><select class="fs" id="pfType"><option value="audit">SEO Audit</option><option value="case-study">Case Study</option><option value="report">Report</option><option value="certificate">Certificate</option><option value="resume">Resume</option><option value="other">Other</option></select></div>
+      <div class="form-group"><label>Description</label><input type="text" class="fi" id="pfDesc" placeholder="Brief description…"/></div>
+      <div class="form-group"><label>URL (optional)</label><input type="url" class="fi" id="pfUrl" placeholder="https://…"/></div>
+      <div class="form-group"><label>Date</label><input type="date" class="fi" id="pfDate"/></div>
+    </div>
+    <div style="display:flex;gap:.5rem"><button class="btn btn-p" id="savePF">Save</button><button class="btn btn-s" id="cancelPF">Cancel</button></div>
+  </div>
+  <div class="grid g3" id="pfGrid"><div style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;padding:2rem">No portfolio items yet.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     10 — ANALYTICS
+══════════════════════════════════════ -->
+<div class="section" id="analytics">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div><h2>Learning <span class="g1t">Analytics</span></h2><p>Visualize progress, XP growth, and interview performance.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="chart-wrap"><h4>📦 Module Completion</h4><canvas id="cMod" height="160"></canvas></div>
+    <div class="chart-wrap"><h4>⚡ XP Over Time</h4><canvas id="cXP" height="160"></canvas></div>
+    <div class="chart-wrap"><h4>🎤 Interview Scores</h4><canvas id="cInt" height="160"></canvas></div>
+    <div class="chart-wrap"><h4>🛠 Tool Proficiency</h4><canvas id="cTools" height="160"></canvas></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     11 — SETTINGS
+══════════════════════════════════════ -->
+<div class="section" id="settings">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div><h2>Settings &amp; <span class="g2t">Data</span></h2><p>Export, import, or reset your progress.</p></div>
+  </div>
+  <div class="grid g2" style="align-items:start">
+    <div class="card">
+      <h3 style="margin-bottom:.75rem">🎨 Appearance</h3>
+      <div class="setting-row">
+        <span>Dark / Light Mode</span>
+        <button class="toggle" id="themeToggle"><span class="toggle-knob"></span></button>
+      </div>
+      <div class="setting-row">
+        <span>Accent Color</span>
+        <div style="display:flex;gap:.4rem" id="accentSwatches">
+          <button style="width:22px;height:22px;border-radius:50%;background:#6c63ff;border:2px solid white;cursor:pointer" data-c="#6c63ff"></button>
+          <button style="width:22px;height:22px;border-radius:50%;background:#00d4aa;border:2px solid transparent;cursor:pointer" data-c="#00d4aa"></button>
+          <button style="width:22px;height:22px;border-radius:50%;background:#ff6b6b;border:2px solid transparent;cursor:pointer" data-c="#ff6b6b"></button>
+          <button style="width:22px;height:22px;border-radius:50%;background:#ffd166;border:2px solid transparent;cursor:pointer" data-c="#ffd166"></button>
+          <button style="width:22px;height:22px;border-radius:50%;background:#06d6a0;border:2px solid transparent;cursor:pointer" data-c="#06d6a0"></button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:.75rem">💾 Data Management</h3>
+      <div class="setting-row"><span>Export progress (JSON)</span><button class="btn btn-s btn-sm" id="exportBtn">⬇ Export</button></div>
+      <div class="setting-row"><span>Import progress (JSON)</span><button class="btn btn-s btn-sm" id="importBtn">⬆ Import</button><input type="file" id="importFile" accept=".json" class="hidden"/></div>
+      <div class="setting-row"><span style="color:#ff8080">Reset all progress</span><button class="btn btn-danger btn-sm" id="resetBtn">⚠ Reset</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div style="font-size:1.1rem;font-weight:800;margin-bottom:.5rem" class="g1t">SEO Mastery Academy 2026</div>
+  <p>From SEO Analyst to Technical SEO & GEO/AEO Expert — all progress saved locally in your browser.</p>
+  <div class="tags" style="justify-content:center;margin-top:.75rem">
+    <span class="tag ta">28 Modules</span><span class="tag tg">GEO · AEO · AI SEO</span>
+    <span class="tag ty">Technical · Enterprise</span><span class="tag tr">Python · Automation</span>
+    <span class="tag">Updated June 2026</span>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="quiz-ov" id="quizOv">
+  <div class="quiz-box">
+    <button class="quiz-x" id="quizX">✕</button>
+    <div style="font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:1rem" id="quizTitle">Quiz</div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="conf-ov" id="confOv">
+  <div class="conf-box">
+    <p id="confMsg">Are you sure?</p>
+    <div class="conf-btns">
+      <button class="btn btn-danger" id="confY">Confirm</button>
+      <button class="btn btn-s" id="confN">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const MODULES=[
+  {id:'seo-fundamentals',title:'SEO Fundamentals',icon:'🔤',diff:'beginner',hrs:8,desc:'How search engines work — crawling, indexing, ranking, and fundamentals every SEO must know.',prereqs:'None',res:['Google Search Central Docs','Moz Beginner\'s Guide to SEO','Ahrefs SEO Course for Beginners'],asgn:['Write how Google indexes a page (500 words)','Document 5 core ranking factors'],quiz:[{q:'What is "crawling" in SEO?',opts:['Measuring page speed','Googlebot visiting and reading pages','Buying backlinks','A/B testing'],a:1,exp:'Crawling is when search engine bots visit and read your web pages to discover content.'},{q:'Which tag tells Google NOT to index a page?',opts:['<meta name="keywords">','<meta name="robots" content="noindex">','<link rel="canonical">','<title>'],a:1,exp:'The noindex meta robots tag tells search engines to exclude a page from their index.'}]},
+  {id:'on-page-seo',title:'On-Page SEO',icon:'📄',diff:'beginner',hrs:10,desc:'Title tags, meta descriptions, header hierarchy, keyword placement, content optimization, and internal linking.',prereqs:'SEO Fundamentals',res:['Yoast SEO Academy','Semrush On-Page Guide','NNGroup Content Usability'],asgn:['Optimize a landing page for a target keyword','Build an on-page SEO audit template'],quiz:[{q:'Ideal meta description length?',opts:['50–70 chars','155–165 chars','300+ chars','100 chars exactly'],a:1,exp:'155–165 characters are typically fully shown in SERPs and encourage click-throughs.'},{q:'Which heading should hold the primary keyword?',opts:['H2','H3','H1','Any heading'],a:2,exp:'H1 is the primary heading — include your main keyword and use it once per page.'}]},
+  {id:'technical-seo',title:'Technical SEO',icon:'⚙️',diff:'intermediate',hrs:20,desc:'Site architecture, crawl budget, canonicalization, redirects, Core Web Vitals, log file analysis, and JS SEO.',prereqs:'SEO Fundamentals, On-Page SEO',res:['Google Search Central Tech Docs','Screaming Frog Docs','DeepCrawl Technical Hub'],asgn:['Full technical audit on a live website','Fix 5 critical technical issues on a test site'],quiz:[{q:'HTTP code for a permanent redirect?',opts:['200','302','301','404'],a:2,exp:'301 is a permanent redirect — it transfers link equity to the new URL.'},{q:'What is a canonical tag for?',opts:['Blocking crawlers','Preventing spam','Specifying the preferred URL version','Setting speed limits'],a:2,exp:'rel="canonical" tells search engines which URL is the authoritative version to index.'}]},
+  {id:'off-page-seo',title:'Off-Page SEO',icon:'🔗',diff:'intermediate',hrs:14,desc:'Link building, digital PR, E-E-A-T signals, brand mentions, and authority development.',prereqs:'SEO Fundamentals',res:['Ahrefs Link Building Guide','Whiteboard Friday by Moz','SEJ Off-Page Series'],asgn:['Build a 50-target link prospecting list','Write a guest post pitch template'],quiz:[{q:'E-E-A-T stands for?',opts:['Experience, Expertise, Authoritativeness, Trust','Email, Engagement, Analytics, Traffic','Entity, Expression, Authority, Tags','None'],a:0,exp:'Google\'s Quality Rater Guidelines use E-E-A-T to evaluate content quality.'}]},
+  {id:'local-seo',title:'Local SEO',icon:'📍',diff:'beginner',hrs:8,desc:'Google Business Profile, citations, review management, local schema, and multi-location strategy.',prereqs:'SEO Fundamentals',res:['BrightLocal Academy','Google Business Profile Help','Moz Local Learning Center'],asgn:['Optimize a Google Business Profile from scratch','Audit citations for a local business'],quiz:[{q:'Top factor for Google local pack rankings?',opts:['Number of images','GBP completeness & reviews','Website color','Domain age'],a:1,exp:'GBP completeness, review quality/quantity, and proximity are the top local pack factors.'}]},
+  {id:'enterprise-seo',title:'Enterprise SEO',icon:'🏢',diff:'expert',hrs:30,desc:'Scalable SEO: stakeholder management, automation, international SEO, site migrations, and ROI reporting.',prereqs:'Technical SEO, Off-Page SEO',res:['Enterprise SEO by Eli Schwartz','Search Engine Land Enterprise','Botify Documentation'],asgn:['Design an enterprise SEO governance framework','Build a migration checklist for 10,000-page site'],quiz:[{q:'Biggest enterprise SEO challenge?',opts:['Finding keywords','Cross-team alignment and organizational buy-in','Writing meta tags','Building 10 links'],a:1,exp:'Enterprise SEO requires alignment across engineering, product, content, and leadership.'}]},
+  {id:'javascript-seo',title:'JavaScript SEO',icon:'🟨',diff:'advanced',hrs:16,desc:'Googlebot JS rendering, CSR vs SSR vs SSG, lazy loading, dynamic rendering, and SPA SEO.',prereqs:'Technical SEO',res:['Google JS SEO Basics','Onely JS SEO Guide','Martin Splitt on YouTube'],asgn:['Test a React SPA for crawlability in GSC','Document rendering issues in Screaming Frog'],quiz:[{q:'Best rendering approach for SEO with dynamic content?',opts:['CSR only','Server-Side Rendering (SSR)','No rendering','Flash'],a:1,exp:'SSR delivers fully rendered HTML to crawlers on first request — immediately indexable.'}]},
+  {id:'core-web-vitals',title:'Core Web Vitals',icon:'⚡',diff:'intermediate',hrs:12,desc:'LCP, INP, CLS — measurement, optimization, PageSpeed Insights, CrUX data, and performance budgets.',prereqs:'Technical SEO',res:['web.dev Core Web Vitals','Google PageSpeed Insights Docs','DebugBear CWV Guide'],asgn:['Improve LCP from Poor to Good on a real page','Build a CWV monitoring dashboard in Looker Studio'],quiz:[{q:'What does LCP measure?',opts:['Number of links','Time for the largest content element to render','Layout shifts count','Server response time'],a:1,exp:'LCP (Largest Contentful Paint) measures the load time of the largest visible content element.'},{q:'What replaced FID in Core Web Vitals?',opts:['CLS','LCP','INP','TTFB'],a:2,exp:'INP replaced FID in March 2024 — it better measures overall page responsiveness.'}]},
+  {id:'log-file-analysis',title:'Log File Analysis',icon:'📋',diff:'advanced',hrs:10,desc:'Parse server access logs to understand Googlebot behavior, identify crawl waste, and optimize crawl budget.',prereqs:'Technical SEO',res:['Screaming Frog Log Analyser','Botify Log Guide','OnCrawl Tutorial'],asgn:['Analyze 30 days of logs and report crawl findings','Identify top wasted crawl URLs'],quiz:[{q:'What is "crawl budget"?',opts:['SEO tool budget','Number of pages Google crawls in a timeframe','HTML budget per page','Cost of ranking'],a:1,exp:'Crawl budget = the number of pages Google will crawl on your site in a given period.'}]},
+  {id:'schema-markup',title:'Schema Markup',icon:'🏷️',diff:'intermediate',hrs:10,desc:'JSON-LD for Article, FAQ, Product, Review, Event, HowTo, BreadcrumbList and more rich results.',prereqs:'Technical SEO',res:['Schema.org Documentation','Google Rich Results Test','Schema App Guide'],asgn:['Implement 5 schema types on a sample site','Validate all schema via Rich Results Test'],quiz:[{q:'Google\'s recommended structured data format?',opts:['Microdata','RDFa','JSON-LD','XML'],a:2,exp:'Google recommends JSON-LD — easy to implement without modifying HTML content.'}]},
+  {id:'entity-seo',title:'Entity SEO',icon:'🧠',diff:'advanced',hrs:12,desc:'Knowledge Graph, entity types, Wikidata, topical authority, and entity-based search algorithms.',prereqs:'On-Page SEO, Schema Markup',res:['Dixon Jones Entity SEO Guide','Andrea Volpini Entity SEO','Google Knowledge Panel Help'],asgn:['Build a topical authority map for a niche','Optimize for Google Knowledge Graph entity recognition'],quiz:[{q:'What is a Google Knowledge Panel?',opts:['A Google Ads panel','A rich info card for well-known entities','A breadcrumb type','A meta tag'],a:1,exp:'Knowledge panels are rich information boxes Google shows for entities in its Knowledge Graph.'}]},
+  {id:'semantic-seo',title:'Semantic SEO',icon:'🔮',diff:'advanced',hrs:12,desc:'Topical depth, content clusters, co-occurrence, NLU, and passage ranking.',prereqs:'On-Page SEO, Entity SEO',res:['Koray Tugberk Semantic SEO Guides','Kevin Indig Content Depth','Google MUM Research'],asgn:['Build a 10-article content cluster on one niche','Map semantic relationships with a concept map tool'],quiz:[{q:'What is a content cluster?',opts:['Group of 404 pages','Pillar page + supporting articles all interlinked','Multiple H1 tags','Duplicate content group'],a:1,exp:'Content clusters: a pillar page + supporting subtopic articles, all interlinked for topical authority.'}]},
+  {id:'geo',title:'GEO — Generative Engine Optimization',icon:'🤖',diff:'advanced',hrs:14,desc:'Optimizing to be cited in ChatGPT, Google AI Overviews, Claude, Perplexity, and Gemini.',prereqs:'Entity SEO, Semantic SEO, Schema Markup',res:['Wil Reynolds GEO Framework','Kevin Indig AI SEO Guide','SearchEngineLand GEO Coverage'],asgn:['Audit content for AI citation readiness','Rewrite 3 pages using GEO best practices'],quiz:[{q:'Primary goal of GEO?',opts:['Rank #1 on Google','Get cited in AI-generated answers','Buy AI ads','Block AI scrapers'],a:1,exp:'GEO (Generative Engine Optimization) makes your content visible and citable in AI-generated search summaries.'}]},
+  {id:'aeo',title:'AEO — Answer Engine Optimization',icon:'💬',diff:'advanced',hrs:12,desc:'Featured snippets, People Also Ask, voice search, FAQ schema, and zero-click answer optimization.',prereqs:'On-Page SEO, Schema Markup',res:['Stone Temple AEO Guide','Semrush Featured Snippet Study','Google Voice Search Guidelines'],asgn:['Optimize 10 pages for featured snippet capture','Implement FAQ schema across a content site'],quiz:[{q:'Format that wins featured snippets most?',opts:['Long-form essays','Direct 40–60 word answers to question queries','Video transcripts','Paid content'],a:1,exp:'Short, clear 40–60 word paragraph answers to question-intent queries win featured snippets.'}]},
+  {id:'ai-seo',title:'AI SEO',icon:'🧬',diff:'expert',hrs:16,desc:'AI-powered SEO tools, content generation workflows, LLMO, and Google AI Overviews strategy.',prereqs:'GEO, AEO, Semantic SEO',res:['Cyrus Shepard AI SEO Tactics','Moz AI Content Guidelines','Google SGE Documentation'],asgn:['Build an AI content workflow maintaining quality signals','Compare 5 AI SEO tools in a written report'],quiz:[{q:'LLMO stands for?',opts:['Local Link Management Optimization','Large Language Model Optimization','Link Loop Management Office','None'],a:1,exp:'LLMO = Large Language Model Optimization — optimizing content to be cited by AI models.'}]},
+  {id:'seo-automation',title:'SEO Automation',icon:'🔄',diff:'expert',hrs:18,desc:'Automate audits, reporting, monitoring, and content workflows using Python, APIs, and AI tools.',prereqs:'Python for SEO, APIs for SEO',res:['JC Chouinard Python for SEO','Hamlet Batista Automation Tutorials','Data-Driven SEO by Mark Williams-Cook'],asgn:['Build an automated rank tracking script','Create a Python script to pull weekly GSC data'],quiz:[{q:'Best Python library for HTML parsing in SEO automation?',opts:['NumPy','BeautifulSoup','Matplotlib','Django'],a:1,exp:'BeautifulSoup is the go-to for HTML/XML parsing in Python SEO scripts.'}]},
+  {id:'python-seo',title:'Python for SEO',icon:'🐍',diff:'advanced',hrs:20,desc:'Web scraping, Pandas data analysis, keyword clustering, log analysis, and API integrations.',prereqs:'Technical SEO',res:['JC Chouinard pythonforseoguy.com','Towards Data Science SEO Articles','Hamlet Batista Python SEO Course'],asgn:['Write a Python script to crawl internal links','Cluster 1,000 keywords using KMeans in Python'],quiz:[{q:'Essential Python library for data manipulation in SEO scripts?',opts:['Requests','Pandas','PIL','Seaborn'],a:1,exp:'Pandas DataFrames make it easy to clean, transform, and analyze large keyword and crawl datasets.'}]},
+  {id:'apis-seo',title:'APIs for SEO',icon:'🔌',diff:'advanced',hrs:14,desc:'GSC API, DataForSEO, Semrush API, Ahrefs API, and custom data connectors for scalable SEO.',prereqs:'Python for SEO',res:['Google Search Console API Docs','DataForSEO API Documentation','Semrush API Reference'],asgn:['Pull 90-day GSC data via API and visualize in Python','Build a keyword gap report using Semrush API'],quiz:[{q:'GSC API authentication method?',opts:['API key only','Basic auth','OAuth 2.0','No auth needed'],a:2,exp:'Google Search Console API uses OAuth 2.0 for secure authentication and authorization.'}]},
+  {id:'gsc',title:'Google Search Console',icon:'🔍',diff:'beginner',hrs:8,desc:'Performance reports, URL inspection, index coverage, Core Web Vitals, manual actions, and data interpretation.',prereqs:'SEO Fundamentals',res:['GSC Help Center','Google Search Console Training','Ahrefs GSC Tutorial'],asgn:['Full GSC audit and write an action plan','Set up email alerts for coverage errors'],quiz:[{q:'In GSC Performance, what are "Impressions"?',opts:['Clicks to your site','Times your site appeared in search results','SEO revenue','Bounce rate'],a:1,exp:'Impressions count how many times any URL from your site appeared in Google Search results.'}]},
+  {id:'ga4',title:'Google Analytics 4',icon:'📊',diff:'intermediate',hrs:14,desc:'Event-based model, explorations, audiences, consent mode, GA4 + GSC integration, and SEO reporting.',prereqs:'Google Search Console',res:['Google Analytics Help Center','Measure School GA4 Tutorials','Analytics Mania GA4 Guide'],asgn:['Set up GA4 from scratch with custom events','Build a custom SEO traffic report in GA4 Explorations'],quiz:[{q:'What replaced Sessions as GA4\'s core model?',opts:['Pageviews','Event-based tracking','Funnels','Impressions'],a:1,exp:'GA4 uses an event-based model — all user interactions are tracked as events.'}]},
+  {id:'gtm',title:'Google Tag Manager',icon:'🏷️',diff:'intermediate',hrs:10,desc:'Tag deployment, triggers, variables, custom HTML tags, GA4 configuration, and SEO event tracking.',prereqs:'GA4',res:['GTM Help Center','Simo Ahava GTM Blog','Analytics Mania GTM Course'],asgn:['Implement scroll depth tracking via GTM','Fire GA4 events for outbound link clicks using GTM'],quiz:[{q:'In GTM, what fires a tag?',opts:['A Variable','A Trigger','A Workspace','A Preview'],a:1,exp:'Triggers define conditions (page view, form submission, click) under which a tag fires.'}]},
+  {id:'bigquery',title:'BigQuery for SEO',icon:'🗄️',diff:'expert',hrs:18,desc:'Export GA4 and GSC data to BigQuery, write SQL for large-scale SEO analysis, and build data pipelines.',prereqs:'GA4, Python for SEO',res:['Google BigQuery Documentation','Loves Data BigQuery GA4 Guide','Seer Interactive BigQuery SEO Tutorial'],asgn:['Export GA4 to BigQuery and query top organic pages','Build a monthly SEO SQL dashboard'],quiz:[{q:'Language used to query BigQuery?',opts:['Python','Standard SQL','JavaScript','R'],a:1,exp:'BigQuery uses Standard SQL (ANSI-compatible) for querying large datasets.'}]},
+  {id:'looker-studio',title:'Looker Studio',icon:'📈',diff:'intermediate',hrs:10,desc:'Build SEO dashboards connecting GSC, GA4, BigQuery, Semrush, and Ahrefs data sources.',prereqs:'GA4, Google Search Console',res:['Looker Studio Help Center','Seer Interactive Dashboard Templates','Analytics Mania Looker Guide'],asgn:['Build a full SEO performance dashboard in Looker Studio','Create a client-ready monthly SEO report template'],quiz:[{q:'Native GSC connector in Looker Studio does what?',opts:['Runs crawls','Visualizes GSC performance data in charts','Imports backlinks','Manages paid ads'],a:1,exp:'The GSC connector pulls impressions, clicks, CTR, and position data directly into dashboards.'}]},
+  {id:'semrush',title:'Semrush',icon:'🚀',diff:'intermediate',hrs:12,desc:'Keyword research, competitor analysis, site audit, position tracking, and backlink analytics.',prereqs:'SEO Fundamentals',res:['Semrush Academy','Semrush Knowledge Base','Semrush Certification Program'],asgn:['Run a full competitor keyword gap analysis','Set up Position Tracking for 50 keywords'],quiz:[{q:'What does "Keyword Difficulty" in Semrush measure?',opts:['Character count','How hard to rank organically for that keyword','CPC of the keyword','Domain rating'],a:1,exp:'KD% estimates how hard it will be to achieve organic ranking based on top-ranking pages.'}]},
+  {id:'ahrefs',title:'Ahrefs',icon:'⚓',diff:'intermediate',hrs:12,desc:'Backlink analysis, site explorer, keywords explorer, content gap, rank tracker, and web analytics.',prereqs:'SEO Fundamentals',res:['Ahrefs Academy','Ahrefs Blog (free tutorials)','Ahrefs YouTube Channel'],asgn:['Full backlink audit and disavow strategy','Content gap analysis vs 3 competitors'],quiz:[{q:'DR (Domain Rating) in Ahrefs represents?',opts:['Daily Reach','Backlink profile strength scored 0–100','Direct Revenue','Domain Relevance'],a:1,exp:'DR measures the strength of a website\'s backlink profile on a logarithmic scale from 0 to 100.'}]},
+  {id:'screaming-frog',title:'Screaming Frog',icon:'🐸',diff:'intermediate',hrs:10,desc:'Website crawling, on-page analysis, broken link detection, redirect auditing, and JS rendering.',prereqs:'Technical SEO',res:['Screaming Frog Documentation','Screaming Frog YouTube Channel','SF Technical SEO Tutorial'],asgn:['Crawl a 500-page site and generate a technical report','Set up custom extraction for structured data'],quiz:[{q:'Free version crawl limit of Screaming Frog?',opts:['100 URLs','500 URLs','Unlimited','50 URLs'],a:1,exp:'The free version limits crawling to 500 URLs per crawl.'}]},
+  {id:'sitebulb',title:'Sitebulb',icon:'💡',diff:'intermediate',hrs:8,desc:'Visual site auditing with crawl maps, prioritized hints, accessibility checks, and schema analysis.',prereqs:'Technical SEO',res:['Sitebulb Documentation','Sitebulb Academy','Sitebulb vs Screaming Frog Comparison Guides'],asgn:['Sitebulb audit and compare findings with Screaming Frog','Export crawl map and analyze site architecture'],quiz:[{q:'What makes Sitebulb different from Screaming Frog?',opts:['It\'s free','Visual crawl maps and prioritized hint scoring','Social media integration','Unlimited free URLs'],a:1,exp:'Sitebulb offers visual crawl maps and color-coded hint priority scoring for faster issue triage.'}]},
+  {id:'botify',title:'Botify',icon:'🤖',diff:'expert',hrs:16,desc:'Enterprise SEO platform: crawl intelligence, log file analysis, content quality scoring, and ROI tracking.',prereqs:'Enterprise SEO, Log File Analysis',res:['Botify Documentation','Botify Certification','Botify Enterprise Case Studies'],asgn:['Set up Botify crawl and identify crawl budget waste','Build Botify + log file correlation report'],quiz:[{q:'Botify is primarily used for?',opts:['Social SEO','Local SEO','Enterprise technical SEO and crawl intelligence','Beginner keyword research'],a:2,exp:'Botify is an enterprise platform combining crawl data, log analysis, and analytics at scale.'}]},
+  {id:'interview-prep',title:'Interview Preparation',icon:'🎤',diff:'advanced',hrs:20,desc:'SEO interview frameworks, STAR method answers, whiteboard challenges, and salary negotiation.',prereqs:'All core modules',res:['Glassdoor SEO Interview Questions','SEO Interview Guide by Rand Fishkin','LinkedIn SEO Job Prep'],asgn:['Record yourself answering 10 SEO interview questions','Build your SEO portfolio presentation'],quiz:[{q:'Best approach to "site traffic dropped 40%" question in an interview?',opts:['Panic and guess','Ask clarifying questions and use a structured diagnostic framework','Blame algorithm updates immediately','Say you don\'t know'],a:1,exp:'Ask clarifying questions (when, which pages, branded/non-branded) then walk through a systematic diagnostic checklist.'}]},
+];
+
+const AUDIT_DATA=[
+  {cat:'🕷️ Crawlability',items:['XML sitemap accessible and up to date','robots.txt allows crawling of key pages','No accidental noindex on important pages','Crawl budget efficiency verified via log files','Internal link structure is crawlable','No orphan pages (zero internal links)']},
+  {cat:'📑 Indexability',items:['All key pages indexed in GSC','GSC Coverage report reviewed for errors','"Discovered – currently not indexed" fixed','"Crawled – currently not indexed" resolved','Thin content causing index bloat identified']},
+  {cat:'🤖 Robots.txt',items:['Robots.txt syntax is valid','Critical paths not accidentally blocked','Sitemap location added to robots.txt','Tested with GSC robots.txt tester in Search Console']},
+  {cat:'🗺️ XML Sitemap',items:['Sitemap submitted to GSC and Bing Webmaster Tools','Sitemap contains only 200-status URLs','Noindex URLs removed from sitemap','Sitemap auto-updates with new and removed pages','Sitemap index file used for 50k+ page sites']},
+  {cat:'🔗 Canonical Tags',items:['Every page has a self-referencing canonical','No conflicting canonicals exist across the site','Paginated pages handled correctly','Hreflang and canonical alignment verified']},
+  {cat:'↩️ Redirects',items:['All 301 redirects are direct (no redirect chains)','No redirect loops exist','Redirect to canonical URL version (www, HTTPS)','Old pages redirect to most relevant live page']},
+  {cat:'⚡ Core Web Vitals',items:['LCP under 2.5s on key pages (field data)','INP under 200ms on key pages','CLS under 0.1 on key pages','Images have explicit width and height attributes','Layout shifts from ads or fonts resolved']},
+  {cat:'🟨 JavaScript SEO',items:['Key content visible without JS (View Source test)','Critical links in raw HTML not JS-only','Rendering delay assessed for JS-heavy pages','SSR or pre-rendering used where needed']},
+  {cat:'🏷️ Structured Data',items:['JSON-LD schema implemented for relevant types','All schemas validated via Rich Results Test','No schema spamming or mismatched schema types','Breadcrumb schema on all deep pages']},
+  {cat:'📱 Mobile',items:['Passes Google Mobile-Friendly Test','Mobile viewport meta tag is present','Touch targets are adequately sized','No horizontal scrolling on mobile','Interstitials do not block mobile content']},
+  {cat:'🔒 HTTPS',items:['All pages served via HTTPS','Mixed content issues resolved','HTTP to HTTPS redirect in place','HSTS header implemented']},
+  {cat:'🌍 Hreflang',items:['Hreflang implemented for all language/region variants','Hreflang is reciprocal across all variants','x-default hreflang set for international home page','No hreflang errors reported in GSC']},
+  {cat:'🔗 Internal Linking',items:['Key pages have sufficient internal links','Anchor text is descriptive and keyword-relevant','No broken internal links','Silo/cluster structure supports topical authority']},
+  {cat:'🤖 AI Search Readiness',items:['Content answers specific questions directly','FAQ schema implemented on key pages','E-E-A-T signals visible (author bios, sources cited)','Structured, scannable content with clear headings','Brand mentioned and cited across authoritative web','Content updated regularly with freshness signals']},
+];
+
+const GEO_DATA=[
+  {platform:'ChatGPT / OpenAI',icon:'💬',tasks:['Ensure brand is in Wikipedia and authoritative sources','Create comprehensive FAQ content matching query intent','Build citations and mentions on high-authority sites','Optimize content for direct, factual answers','Ensure Bing indexing (ChatGPT uses Bing for search)','Add structured data for key entity types','Monitor brand mentions in ChatGPT responses']},
+  {platform:'Google AI Overviews',icon:'🔵',tasks:['Target informational queries where AI Overviews appear','Use clear H2/H3 questions with direct answers','Implement FAQ and HowTo schema','Ensure pages rank in top 10 for target queries','Use concise paragraph answers (40–60 words)','Add credible author and source signals (E-E-A-T)','Monitor AI Overview appearances in GSC','Optimize supporting images with descriptive alt text']},
+  {platform:'Gemini (Google)',icon:'✨',tasks:['Optimize for Google Knowledge Graph entity inclusion','Ensure brand consistency across Google properties','Use structured data aligned with schema.org vocabulary','Build topical authority through content depth','Optimize for Google Discover signals','Ensure fast page experience (Core Web Vitals passing)']},
+  {platform:'Claude (Anthropic)',icon:'🧠',tasks:['Publish clear, well-cited, authoritative content','Ensure content is accessible to web crawlers','Use clear factual language throughout all content','Include explicit sourcing and citations where relevant','Optimize for long-form informational query types','Ensure brand clarity and entity disambiguation']},
+  {platform:'Perplexity AI',icon:'🔮',tasks:['Ensure pages are crawlable by PerplexityBot','Create research-grade, well-cited content','Optimize for both Bing and Google indexing','Use clear source attribution in content','Publish content with clear publication dates','Target niche informational queries with definitive answers']},
+  {platform:'Microsoft Copilot',icon:'🪟',tasks:['Set up and fully optimize Bing Webmaster Tools','Submit sitemap to Bing Webmaster Tools','Use Open Graph and Twitter Card tags','Optimize for Bing\'s quality and relevance guidelines','Claim and optimize Microsoft Bing Places (local)','Monitor Copilot citations for brand keywords']},
+];
+
+const TOOLS_DATA=[
+  {id:'semrush',icon:'🚀',name:'Semrush',cat:'All-in-One',desc:'Comprehensive SEO suite with keyword research, competitor analysis, site audit, and backlink analytics.',ftrs:['Keyword Research','Rank Tracking','Site Audit','Link Building'],url:'https://semrush.com'},
+  {id:'ahrefs',icon:'⚓',name:'Ahrefs',cat:'Backlink & Research',desc:'Industry-leading backlink index with site explorer, content gap, and keyword tools.',ftrs:['Backlink Analysis','Content Gap','Keywords Explorer','Rank Tracker'],url:'https://ahrefs.com'},
+  {id:'sf',icon:'🐸',name:'Screaming Frog',cat:'Crawler',desc:'Gold-standard desktop crawler for technical SEO audits and on-page analysis.',ftrs:['Site Crawling','JS Rendering','Schema Audit','Broken Links'],url:'https://screamingfrog.co.uk'},
+  {id:'sitebulb',icon:'💡',name:'Sitebulb',cat:'Crawler',desc:'Visual SEO audit tool with prioritized hints, crawl maps, and accessibility checking.',ftrs:['Crawl Maps','Priority Hints','Accessibility','Schema Review'],url:'https://sitebulb.com'},
+  {id:'gsc-t',icon:'🔍',name:'Google Search Console',cat:'Google Native',desc:'Free tool to monitor organic search performance, indexing, and technical issues from Google.',ftrs:['Performance','Index Coverage','Core Web Vitals','Rich Results'],url:'https://search.google.com/search-console'},
+  {id:'ga4-t',icon:'📊',name:'Google Analytics 4',cat:'Analytics',desc:'Next-gen analytics with event-based model, explorations, and predictive insights.',ftrs:['Event Tracking','Explorations','Audiences','Attribution'],url:'https://analytics.google.com'},
+  {id:'gtm-t',icon:'🏷️',name:'Google Tag Manager',cat:'Tag Management',desc:'Deploy and manage marketing and analytics tags without editing site code.',ftrs:['Tag Deployment','Custom Triggers','Variables','Preview & Debug'],url:'https://tagmanager.google.com'},
+  {id:'looker',icon:'📈',name:'Looker Studio',cat:'Reporting & BI',desc:'Build beautiful, shareable SEO dashboards connecting multiple data sources.',ftrs:['Data Blending','Custom Charts','GSC Connector','Team Sharing'],url:'https://lookerstudio.google.com'},
+  {id:'bq',icon:'🗄️',name:'BigQuery',cat:'Data Warehouse',desc:'Google\'s scalable data warehouse for large-scale SEO analysis via SQL.',ftrs:['SQL Queries','GA4 Export','Large Datasets','Scheduling'],url:'https://cloud.google.com/bigquery'},
+  {id:'psi',icon:'⚡',name:'PageSpeed Insights',cat:'Performance',desc:'Analyze page performance with real-world CrUX field data and Lighthouse audits.',ftrs:['CWV Field Data','Lighthouse Audit','Opportunities','Diagnostics'],url:'https://pagespeed.web.dev'},
+];
+
+const INT_QS=[
+  {q:'What is the difference between crawling and indexing?',lv:'beginner',cat:'technical',a:'Crawling: search engine bots visit and read web pages to discover content. Indexing: storing and organizing that content in the database so it can appear in results. A page can be crawled but not indexed (noindex tag, quality issues, soft 404).'},
+  {q:'Explain what a canonical tag is and when you would use it.',lv:'beginner',cat:'technical',a:'A canonical tag (rel="canonical") tells search engines the preferred URL version of a page. Use it to prevent duplicate content when the same content is accessible via multiple URLs (www vs non-www, HTTP vs HTTPS, URL parameters).'},
+  {q:'How does Google determine E-E-A-T signals for a page?',lv:'intermediate',cat:'onpage',a:'Google evaluates E-E-A-T through author bios and credentials, citation of expert sources, about pages, reviews, brand reputation across the web, content accuracy, and Quality Rater Guidelines signals. Not a direct ranking factor but influences how ranking algorithms are trained.'},
+  {q:'Walk me through diagnosing a sudden 30% organic traffic drop.',lv:'intermediate',cat:'technical',a:'1. Determine WHEN — check for algorithm updates on that date. 2. Check GSC: page-level vs site-wide, branded vs non-branded. 3. Look at which specific pages dropped. 4. Check for technical issues (noindex, crawl errors, manual actions). 5. Check competitor movements. 6. Correlate with site deployments. 7. Diagnose seasonality.'},
+  {q:'What is crawl budget and how do you optimize it for a large site?',lv:'advanced',cat:'technical',a:'Crawl budget = the number of URLs Googlebot crawls in a given time. Optimize by: blocking low-value pages in robots.txt, fixing redirect chains, fixing broken links, improving site speed, reducing URL parameter bloat, submitting a clean sitemap, and using internal linking to direct crawlers to priority pages.'},
+  {q:'How do you build an international SEO strategy for 5 new markets?',lv:'advanced',cat:'strategy',a:'1. Market + keyword research per locale. 2. Decide URL structure (ccTLD / subdomain / subdirectory). 3. Implement hreflang correctly and reciprocally. 4. Create locally relevant content — not just translated. 5. Build local links and citations. 6. Set up GSC properties per country. 7. Test hreflang regularly for errors.'},
+  {q:'What is GEO and how does it differ from traditional SEO?',lv:'advanced',cat:'geo',a:'GEO (Generative Engine Optimization) focuses on optimizing content to be cited in AI-generated answers from ChatGPT, Perplexity, Google AI Overviews, and Claude. Unlike traditional SEO (ranking for blue-link results), GEO is about becoming a trusted source for LLMs. Key tactics: authoritative sourcing, direct factual answers, strong E-E-A-T, brand presence on high-authority sites.'},
+  {q:'Describe your approach to a full technical audit for an enterprise e-commerce site.',lv:'enterprise',cat:'technical',a:'1. Crawl analysis (Screaming Frog / Sitebulb / Botify): indexability, crawl errors, redirect chains, canonical issues, thin content, orphan pages. 2. GSC: coverage, CWV, manual actions. 3. Log file analysis: crawl budget. 4. JS rendering review. 5. Schema audit. 6. Hreflang (international). 7. Internal linking for authority flow. 8. Prioritized findings report by business impact and effort.'},
+  {q:'How do you measure the ROI of an SEO campaign?',lv:'intermediate',cat:'strategy',a:'Connect GA4 organic traffic to conversion goals. Calculate: (Organic revenue / SEO investment) × 100. Also track: organic traffic growth, keyword ranking improvements, backlinks earned, share of voice. Use assisted conversions in GA4. Compare to paid search CPC to show organic value. Report incrementally before/after meaningful changes.'},
+  {q:'What is Entity SEO and why is it important for the future of search?',lv:'advanced',cat:'technical',a:'Entity SEO optimizes for concepts (people, places, things, ideas) rather than just keywords. Search engines use entity graphs (Google\'s Knowledge Graph) to understand relationships. It\'s important because AI-powered search is moving from keyword matching to semantic understanding. Tactics: build topical authority, get listed in Wikidata, use schema to clarify entity type, build consistent brand signals.'},
+  {q:'How would you build a Python script for keyword clustering?',lv:'enterprise',cat:'tools',a:'1. Pull keywords from GSC or keyword tool API. 2. Use TF-IDF or sentence transformers to create feature vectors. 3. Apply KMeans or DBSCAN clustering. 4. Review cluster centroids to label topics. 5. Map clusters to existing pages or content gaps. Libraries: pandas, sklearn, sentence-transformers, matplotlib. Output to Excel or Google Sheets.'},
+  {q:'What signals indicate a competitor might be doing manipulative link building?',lv:'intermediate',cat:'offpage',a:'Red flags: sudden backlink spikes (PBN activity), high exact-match anchor text ratio, links from unrelated niches, links from known link farms, links from irrelevant foreign-language sites, reciprocal link schemes, and links from known paid link brokers.'},
+];
+
+const BADGES=[
+  {id:'b1',icon:'🌱',name:'First Step',cond:s=>s.completedModules.length>=1},
+  {id:'b2',icon:'🔥',name:'On Fire',cond:s=>s.completedModules.length>=5},
+  {id:'b3',icon:'💎',name:'Diamond Mind',cond:s=>s.completedModules.length>=10},
+  {id:'b4',icon:'👑',name:'SEO Master',cond:s=>s.completedModules.length>=MODULES.length},
+  {id:'b5',icon:'⚡',name:'Power Surge',cond:s=>s.xp>=500},
+  {id:'b6',icon:'🚀',name:'Launchpad',cond:s=>s.xp>=2000},
+  {id:'b7',icon:'🗓️',name:'7-Day Streak',cond:s=>s.streak>=7},
+  {id:'b8',icon:'📅',name:'Monthly Master',cond:s=>s.streak>=30},
+  {id:'b9',icon:'🎤',name:'Interview Ready',cond:s=>s.interviewHistory.length>=5},
+  {id:'b10',icon:'🤖',name:'GEO Pioneer',cond:s=>s.completedModules.includes('geo')},
+  {id:'b11',icon:'💼',name:'Portfolio Started',cond:s=>s.portfolioItems.length>=1},
+  {id:'b12',icon:'🍅',name:'Focus Master',cond:s=>s.pomodoroCount>=10},
+];
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+const DEF={xp:0,streak:0,lastActive:null,completedModules:[],dailyGoals:[],weeklyGoals:[],todayTasks:[],plannerNotes:'',checklistState:{},assignments:[],interviewHistory:[],auditState:{},geoState:{},toolProficiency:{},portfolioItems:[],activity:[],xpHistory:[],pomodoroCount:0,pomodoroMins:0};
+let S={...DEF};
+const SKEY='sma2026';
+function load(){try{const d=localStorage.getItem(SKEY);if(d)S={...DEF,...JSON.parse(d)};}catch(e){}}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(S));}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function toast(msg,type='s'){
+  const c=document.getElementById('toasts');
+  const t=document.createElement('div');
+  t.className=`toast t${type}`;t.textContent=msg;
+  c.appendChild(t);setTimeout(()=>t.remove(),3300);
+}
+function confirm2(msg){
+  return new Promise(r=>{
+    const ov=document.getElementById('confOv');
+    document.getElementById('confMsg').textContent=msg;
+    ov.classList.add('open');
+    const y=document.getElementById('confY'),n=document.getElementById('confN');
+    const done=res=>{ov.classList.remove('open');y.onclick=null;n.onclick=null;r(res);};
+    y.onclick=()=>done(true);n.onclick=()=>done(false);
+  });
+}
+function fmtDate(d){if(!d)return'—';return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function addXP(amt,reason){
+  S.xp+=amt;
+  const today=new Date().toISOString().slice(0,10);
+  const last=S.xpHistory[S.xpHistory.length-1];
+  if(last&&last.date===today)last.xp=S.xp;
+  else S.xpHistory.push({date:today,xp:S.xp});
+  S.xpHistory=S.xpHistory.slice(-30);
+  addAct('⚡',`+${amt} XP — ${reason}`);
+  save();refresh();
+}
+function addAct(icon,text){
+  S.activity.unshift({icon,text,ts:new Date().toISOString()});
+  S.activity=S.activity.slice(0,30);
+}
+function checkStreak(){
+  const today=new Date().toDateString();
+  if(S.lastActive===today)return;
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  S.streak=S.lastActive===yesterday?S.streak+1:1;
+  S.lastActive=today;save();
+}
+
+/* ══════════════════════════════════════════
+   REFRESH DASHBOARD
+══════════════════════════════════════════ */
+function refresh(){
+  const total=MODULES.length,done=S.completedModules.length,pct=Math.round(done/total*100);
+  // Hero
+  document.getElementById('heroXP').textContent=S.xp;
+  document.getElementById('heroMod').textContent=`${done}/${total}`;
+  document.getElementById('heroStreak').textContent=S.streak;
+  document.getElementById('heroPct').textContent=pct+'%';
+  // Stats
+  document.getElementById('sXP').textContent=S.xp;
+  document.getElementById('sMod').textContent=done;
+  document.getElementById('sStreak').textContent=S.streak;
+  document.getElementById('sPomo').textContent=S.pomodoroCount;
+  // Audit
+  const aAll=document.querySelectorAll('#auditGrid .checklist li');
+  const aDone=document.querySelectorAll('#auditGrid .checklist li.done');
+  document.getElementById('sAudit').textContent=aAll.length?Math.round(aDone.length/aAll.length*100)+'%':'0%';
+  // GEO
+  const gAll=document.querySelectorAll('#geoGrid .checklist li');
+  const gDone2=document.querySelectorAll('#geoGrid .checklist li.done');
+  document.getElementById('sGEO').textContent=gAll.length?Math.round(gDone2.length/gAll.length*100)+'%':'0%';
+  // XP bar
+  const thx=[0,100,300,600,1000,1500,2200,3000,4000,5200,6500];
+  let lv=1;for(let i=thx.length-1;i>=0;i--){if(S.xp>=thx[i]){lv=i+1;break;}}
+  const cur=thx[lv-1]||0,nxt=thx[lv]||thx[thx.length-1];
+  document.getElementById('lvNum').textContent=lv;
+  document.getElementById('xpLbl').textContent=`${S.xp} / ${nxt} XP to next level`;
+  document.getElementById('xpFill').style.width=Math.min(((S.xp-cur)/(nxt-cur))*100,100)+'%';
+  renderBadges();renderAct();
+}
+
+function renderBadges(){
+  const g=document.getElementById('badgeGrid');g.innerHTML='';
+  BADGES.forEach(b=>{
+    const e=b.cond(S);
+    const d=document.createElement('div');d.className='badge-item'+(e?' earned':'');
+    d.innerHTML=`<div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div>`;
+    d.title=e?'✅ Earned!':'🔒 Locked';g.appendChild(d);
+  });
+}
+function renderAct(){
+  const l=document.getElementById('actList');l.innerHTML='';
+  if(!S.activity.length){l.innerHTML='<div style="font-size:13px;color:var(--muted);text-align:center;padding:.75rem">No activity yet — start learning!</div>';return;}
+  S.activity.slice(0,15).forEach(a=>{
+    const d=document.createElement('div');d.className='act-item';
+    const t=new Date(a.ts);
+    const ts=t.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    d.innerHTML=`<span>${a.icon}</span><span>${a.text}</span><span class="act-time">${ts}</span>`;
+    l.appendChild(d);
+  });
+}
+
+/* ══════════════════════════════════════════
+   GOALS
+══════════════════════════════════════════ */
+function initGoals(){
+  const dg=document.getElementById('dgForm'),wg=document.getElementById('wgForm');
+  document.getElementById('addDG').onclick=()=>dg.style.display=dg.style.display==='flex'?'none':'flex';
+  document.getElementById('addWG').onclick=()=>wg.style.display=wg.style.display==='flex'?'none':'flex';
+  document.getElementById('saveDG').onclick=()=>{
+    const v=document.getElementById('dgInput').value.trim();if(!v)return;
+    S.dailyGoals.push({id:uid(),text:v,done:false});document.getElementById('dgInput').value='';dg.style.display='none';save();renderGoalList('dgList',S.dailyGoals,'dailyGoals');
+  };
+  document.getElementById('saveWG').onclick=()=>{
+    const v=document.getElementById('wgInput').value.trim();if(!v)return;
+    S.weeklyGoals.push({id:uid(),text:v,done:false});document.getElementById('wgInput').value='';wg.style.display='none';save();renderGoalList('wgList',S.weeklyGoals,'weeklyGoals');
+  };
+  renderGoalList('dgList',S.dailyGoals,'dailyGoals');
+  renderGoalList('wgList',S.weeklyGoals,'weeklyGoals');
+}
+function renderGoalList(listId,goals,key){
+  const l=document.getElementById(listId);l.innerHTML='';
+  if(!goals.length){l.innerHTML='<li style="cursor:default;color:var(--muted);border:none">No goals yet.</li>';return;}
+  goals.forEach((g,i)=>{
+    const li=document.createElement('li');li.className=g.done?'done':'';li.textContent=g.text;
+    li.onclick=()=>{goals[i].done=!goals[i].done;if(goals[i].done)addXP(10,'Goal completed');save();renderGoalList(listId,goals,key);};
+    l.appendChild(li);
+  });
+}
+
+/* ══════════════════════════════════════════
+   MODULES
+══════════════════════════════════════════ */
+function initModules(){
+  renderMods();
+  document.getElementById('modSearch').addEventListener('input',renderMods);
+  document.getElementById('modFilter').addEventListener('change',renderMods);
+}
+function renderMods(){
+  const s=document.getElementById('modSearch').value.toLowerCase();
+  const f=document.getElementById('modFilter').value;
+  const list=document.getElementById('modList');list.innerHTML='';
+  MODULES.filter(m=>(f==='all'||m.diff===f)&&(!s||(m.title+m.desc).toLowerCase().includes(s))).forEach((m,idx)=>{
+    const done=S.completedModules.includes(m.id);
+    const card=document.createElement('div');card.className='module-card';
+    const dc={'beginner':'d-beg','intermediate':'d-int','advanced':'d-adv','expert':'d-exp'};
+    card.innerHTML=`
+      <div class="mod-head">
+        <span class="mod-num">${String(idx+1).padStart(2,'0')}</span>
+        <span style="font-size:1.1rem">${m.icon}</span>
+        <span class="mod-title">${m.title}</span>
+        <div class="mod-badges">
+          <span class="diff ${dc[m.diff]}">${m.diff}</span>
+          <span class="mod-hrs">⏱ ${m.hrs}h</span>
+          ${done?'<span style="color:#06d6a0;font-size:12px;font-weight:700">✅</span>':''}
+        </div>
+        <span class="mod-chev">▾</span>
+      </div>
+      <div class="mod-prog"><div class="mod-prog-fill" style="width:${done?100:0}%"></div></div>
+      <div class="mod-body">
+        <p class="mod-desc">${m.desc}</p>
+        <div class="mod-detail-grid">
+          <div class="mod-detail"><h5>Prerequisites</h5><p>${m.prereqs}</p></div>
+          <div class="mod-detail"><h5>Resources</h5><ul>${m.res.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+          <div class="mod-detail"><h5>Assignments</h5><ul>${m.asgn.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+        </div>
+        <div class="mod-actions">
+          <button class="btn btn-quiz btn-sm qz-btn" data-idx="${idx}">📝 Quiz</button>
+          <button class="btn btn-complete btn-sm cp-btn" data-id="${m.id}">${done?'✅ Completed':'🏁 Mark Complete'}</button>
+        </div>
+      </div>`;
+    card.querySelector('.mod-head').onclick=()=>card.classList.toggle('open');
+    card.querySelector('.qz-btn').onclick=e=>{e.stopPropagation();openQuiz(m);};
+    card.querySelector('.cp-btn').onclick=e=>{
+      e.stopPropagation();if(done)return;
+      S.completedModules.push(m.id);
+      addXP(m.hrs*15,`Module complete: ${m.title}`);
+      addAct('✅',`Module complete: ${m.title}`);
+      toast(`🎉 ${m.title} complete! +${m.hrs*15} XP`,'s');
+      save();renderMods();
+    };
+    list.appendChild(card);
+  });
+}
+
+/* ══════════════════════════════════════════
+   QUIZ MODAL
+══════════════════════════════════════════ */
+function openQuiz(m){
+  const ov=document.getElementById('quizOv');
+  document.getElementById('quizTitle').textContent=`${m.icon} ${m.title} — Quiz`;
+  ov.classList.add('open');
+  if(!m.quiz||!m.quiz.length){document.getElementById('quizBody').innerHTML='<p style="color:var(--muted)">No quiz for this module yet.</p>';return;}
+  let qi=0,score=0;
+  function showQ(){
+    const q=m.quiz[qi];
+    document.getElementById('quizBody').innerHTML=`
+      <p style="font-size:11px;color:var(--muted);margin-bottom:.5rem">Q${qi+1} of ${m.quiz.length}</p>
+      <p class="quiz-q">${q.q}</p>
+      <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+    document.querySelectorAll('.quiz-opt').forEach(btn=>{
+      btn.onclick=()=>{
+        const ch=+btn.dataset.i,ok=ch===q.a;
+        if(ok)score++;
+        document.querySelectorAll('.quiz-opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct');else if(i===ch&&!ok)b.classList.add('wrong');});
+        const res=document.createElement('div');res.className='quiz-result '+(ok?'ok':'bad');res.textContent=(ok?'✅ Correct! ':'❌ Wrong. ')+q.exp;
+        document.querySelector('.quiz-opts').after(res);
+        const nb=document.createElement('button');nb.className='btn btn-p btn-sm';nb.style.marginTop='.75rem';
+        nb.textContent=qi<m.quiz.length-1?'Next →':'Finish';
+        nb.onclick=()=>qi<m.quiz.length-1?showQ(++qi&&qi):showResult();
+        res.after(nb);
+      };
+    });
+  }
+  function showResult(){
+    const pct=Math.round(score/m.quiz.length*100);
+    const xp=pct>=80?50:pct>=50?25:10;
+    addXP(xp,`Quiz: ${m.title} (${pct}%)`);
+    document.getElementById('quizBody').innerHTML=`<div style="text-align:center;padding:1rem"><div style="font-size:3rem;margin-bottom:.5rem">${pct>=80?'🏆':pct>=50?'👍':'📚'}</div><div style="font-size:1.5rem;font-weight:800;margin-bottom:.4rem">${pct}%</div><p style="color:var(--muted)">You got ${score}/${m.quiz.length} correct.</p><p style="color:var(--accent);font-weight:600;margin:.5rem 0">+${xp} XP earned</p><button class="btn btn-p" style="margin-top:.75rem" onclick="document.getElementById('quizOv').classList.remove('open')">Close</button></div>`;
+  }
+  showQ();
+  document.getElementById('quizX').onclick=()=>ov.classList.remove('open');
+}
+
+/* ══════════════════════════════════════════
+   PLANNER
+══════════════════════════════════════════ */
+let pomoSec=1500,pomoDur=1500,pomoOn=false,pomoTmr=null;
+const CIRC=452.4;
+function initPlanner(){
+  document.querySelectorAll('.pomo-btn').forEach(btn=>{
+    btn.onclick=()=>{document.querySelectorAll('.pomo-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');pomoDur=+btn.dataset.dur;resetPomo();};
+  });
+  document.getElementById('pomoStart').onclick=togglePomo;
+  document.getElementById('pomoReset').onclick=resetPomo;
+  document.getElementById('pomoCount').textContent=S.pomodoroCount;
+  document.getElementById('pomoFocus').textContent=(S.pomodoroMins||0)+'m';
+  updatePomoUI();
+  // Tasks
+  const tf=document.getElementById('taskForm');
+  document.getElementById('addTask').onclick=()=>tf.style.display=tf.style.display==='flex'?'none':'flex';
+  document.getElementById('saveTask').onclick=saveTask;
+  renderTasks();
+  // Notes
+  const n=document.getElementById('plannerNotes');n.value=S.plannerNotes||'';
+  n.addEventListener('input',()=>{S.plannerNotes=n.value;save();});
+  document.getElementById('clearNotes').onclick=()=>{n.value='';S.plannerNotes='';save();};
+  // Daily checklist
+  document.querySelectorAll('#dailyCL li').forEach(li=>{
+    if(S.checklistState[li.dataset.key])li.classList.add('done');
+    li.onclick=()=>{const d=li.classList.toggle('done');S.checklistState[li.dataset.key]=d;if(d)addXP(5,'Daily checklist item');save();};
+  });
+}
+function togglePomo(){
+  if(pomoOn){clearInterval(pomoTmr);pomoOn=false;document.getElementById('pomoStart').textContent='▶ Start';}
+  else{
+    pomoOn=true;document.getElementById('pomoStart').textContent='⏸ Pause';
+    pomoTmr=setInterval(()=>{
+      pomoSec--;if(pomoSec<=0){
+        clearInterval(pomoTmr);pomoOn=false;document.getElementById('pomoStart').textContent='▶ Start';
+        if(pomoDur===1500){S.pomodoroCount++;S.pomodoroMins=(S.pomodoroMins||0)+25;document.getElementById('pomoCount').textContent=S.pomodoroCount;document.getElementById('pomoFocus').textContent=S.pomodoroMins+'m';addXP(20,'🍅 Pomodoro complete');save();toast('🍅 Pomodoro done! Take a break.','s');}
+        else{toast('⏰ Break over!','i');}
+        pomoSec=pomoDur;
+      }
+      updatePomoUI();
+    },1000);
+  }
+}
+function resetPomo(){clearInterval(pomoTmr);pomoOn=false;pomoSec=pomoDur;document.getElementById('pomoStart').textContent='▶ Start';updatePomoUI();}
+function updatePomoUI(){
+  const m=Math.floor(pomoSec/60),s=pomoSec%60;
+  document.getElementById('pomoTime').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('pomoProg').style.strokeDashoffset=CIRC-CIRC*(pomoSec/pomoDur);
+}
+function saveTask(){
+  const v=document.getElementById('taskInput').value.trim();if(!v)return;
+  S.todayTasks.push({id:uid(),text:v,priority:document.getElementById('taskPri').value,done:false});
+  document.getElementById('taskInput').value='';document.getElementById('taskForm').style.display='none';
+  save();renderTasks();
+}
+function renderTasks(){
+  const c=document.getElementById('taskList');c.innerHTML='';
+  if(!S.todayTasks.length){c.innerHTML='<div style="font-size:13px;color:var(--muted)">No tasks yet.</div>';return;}
+  const ic={high:'🔴',medium:'🟡',low:'🟢'};
+  const bc={high:'#ff6b6b',medium:'#ffd166',low:'#06d6a0'};
+  S.todayTasks.forEach((t,i)=>{
+    const d=document.createElement('div');
+    d.style.cssText=`display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;background:var(--surface2);border-radius:6px;font-size:13px;border-left:3px solid ${bc[t.priority]};margin-bottom:.4rem;${t.done?'opacity:.5':''}`;
+    d.innerHTML=`<input type="checkbox" ${t.done?'checked':''}><span style="${t.done?'text-decoration:line-through':''}">${ic[t.priority]} ${t.text}</span><button style="margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px" class="dt">✕</button>`;
+    d.querySelector('input').onchange=e=>{S.todayTasks[i].done=e.target.checked;if(e.target.checked)addXP(15,'Task completed');save();renderTasks();};
+    d.querySelector('.dt').onclick=()=>{S.todayTasks.splice(i,1);save();renderTasks();};
+    c.appendChild(d);
+  });
+}
+
+/* ══════════════════════════════════════════
+   ASSIGNMENTS
+══════════════════════════════════════════ */
+function initAssignments(){
+  document.getElementById('addAsgBtn').onclick=()=>document.getElementById('asgForm').classList.toggle('hidden');
+  document.getElementById('saveAsg').onclick=saveAsg;
+  document.getElementById('cancelAsg').onclick=()=>document.getElementById('asgForm').classList.add('hidden');
+  renderKanban();
+}
+function saveAsg(){
+  const t=document.getElementById('asgTitle').value.trim();if(!t){toast('Enter a title','w');return;}
+  S.assignments.push({id:uid(),title:t,module:document.getElementById('asgMod').value.trim(),due:document.getElementById('asgDue').value,status:document.getElementById('asgStatus').value,score:document.getElementById('asgScore').value,feedback:document.getElementById('asgFeedback').value.trim()});
+  document.getElementById('asgForm').classList.add('hidden');
+  ['asgTitle','asgMod','asgDue','asgScore','asgFeedback'].forEach(id=>document.getElementById(id).value='');
+  addAct('📋',`Assignment added: ${t}`);save();renderKanban();toast('Assignment saved!','s');
+}
+function renderKanban(){
+  ['pending','inprogress','done'].forEach(st=>{
+    const col=document.getElementById('kb-'+st);col.innerHTML='';
+    const items=S.assignments.filter(a=>a.status===st);
+    if(!items.length){col.innerHTML='<div class="k-empty">No assignments</div>';return;}
+    items.forEach(a=>{
+      const d=document.createElement('div');d.className='k-item';
+      d.innerHTML=`<div class="k-item-title">${a.title}</div><div class="k-item-meta">${a.module?a.module+' · ':''} ${a.due?fmtDate(a.due):'No due date'}${a.score?' · '+a.score+'%':''}</div>${a.feedback?`<div style="font-size:11px;color:var(--muted);margin-top:.25rem">${a.feedback}</div>`:''}<div style="margin-top:.4rem"><button style="background:none;border:none;color:var(--muted);font-size:11px;cursor:pointer" class="dl-asg" data-id="${a.id}">🗑 Remove</button></div>`;
+      d.querySelector('.dl-asg').onclick=async()=>{const ok=await confirm2(`Delete "${a.title}"?`);if(ok){S.assignments=S.assignments.filter(x=>x.id!==a.id);save();renderKanban();}};
+      col.appendChild(d);
+    });
+  });
+}
+
+/* ══════════════════════════════════════════
+   INTERVIEW
+══════════════════════════════════════════ */
+let curQ=null;
+function initInterview(){
+  document.getElementById('genQ').onclick=genQ;
+  document.getElementById('showAns').onclick=()=>{document.getElementById('intAns').classList.add('show');document.getElementById('showAns').style.display='none';document.getElementById('scoreSection').style.display='block';};
+  document.querySelectorAll('.sc-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      if(!curQ)return;
+      const s=+btn.dataset.s;
+      S.interviewHistory.unshift({q:curQ.q.slice(0,80)+(curQ.q.length>80?'…':''),score:s,lv:curQ.lv,ts:Date.now()});
+      const xm={1:5,2:10,3:20,4:30};
+      addXP(xm[s]||5,'Interview question answered');save();renderIntHist();
+      toast(['😕 Keep practicing!','🤔 Getting there!','😊 Nice work!','🎉 Nailed it!'][s-1],s>=3?'s':'i');
+      document.getElementById('scoreSection').style.display='none';
+    };
+  });
+  renderIntHist();
+}
+function genQ(){
+  const lv=document.getElementById('intLv').value,cat=document.getElementById('intCat').value;
+  let pool=INT_QS.filter(q=>(lv==='all'||q.lv===lv)&&(cat==='all'||q.cat===cat));
+  if(!pool.length){toast('No questions match filters','w');return;}
+  curQ=pool[Math.floor(Math.random()*pool.length)];
+  document.getElementById('intQ').textContent=curQ.q;
+  document.getElementById('qLv').textContent=curQ.lv;
+  document.getElementById('qCat').textContent=curQ.cat;
+  document.getElementById('intAns').textContent=curQ.a;
+  document.getElementById('intAns').classList.remove('show');
+  document.getElementById('showAns').style.display='';
+  document.getElementById('scoreSection').style.display='none';
+}
+function renderIntHist(){
+  const c=document.getElementById('intHistory');c.innerHTML='';
+  if(!S.interviewHistory.length){c.innerHTML='<div style="font-size:13px;color:var(--muted);text-align:center;padding:.5rem">No questions answered yet.</div>';return;}
+  const sl=['','😕 Missed','🤔 Partial','😊 Good','🎉 Nailed it!'];
+  const sc=['','#ff6b6b','#ffd166','#06d6a0','#00d4aa'];
+  S.interviewHistory.slice(0,20).forEach(h=>{
+    const d=document.createElement('div');
+    d.style.cssText='display:flex;gap:.5rem;align-items:flex-start;padding:.4rem;background:var(--surface2);border-radius:6px;font-size:13px;margin-bottom:.3rem';
+    d.innerHTML=`<span style="color:${sc[h.score]};font-size:12px;font-weight:700;flex-shrink:0">${sl[h.score]}</span><span style="color:var(--muted);flex:1">${h.q}</span><span style="font-size:10px;color:var(--muted);opacity:.6;white-space:nowrap">${h.lv}</span>`;
+    c.appendChild(d);
+  });
+}
+
+/* ══════════════════════════════════════════
+   AUDIT
+══════════════════════════════════════════ */
+function initAudit(){
+  const g=document.getElementById('auditGrid');g.innerHTML='';
+  AUDIT_DATA.forEach(cat=>{
+    const card=document.createElement('div');card.className='card';
+    card.innerHTML=`<div style="font-weight:600;font-size:.9rem;margin-bottom:.75rem">${cat.cat}</div><ul class="checklist">${cat.items.map((item,i)=>{const key=`${cat.cat}-${i}`;const chk=!!S.auditState[key];return`<li class="${chk?'done':''}" data-key="${key}">${item}</li>`;}).join('')}</ul>`;
+    card.querySelectorAll('li').forEach(li=>{
+      li.onclick=()=>{const d=li.classList.toggle('done');S.auditState[li.dataset.key]=d;if(d)addXP(3,'Audit item completed');save();updateAuditProg();refresh();};
+    });
+    g.appendChild(card);
+  });
+  updateAuditProg();
+}
+function updateAuditProg(){
+  const all=document.querySelectorAll('#auditGrid li');
+  const done=document.querySelectorAll('#auditGrid li.done');
+  document.getElementById('auditTotal').textContent=all.length;
+  document.getElementById('auditDone').textContent=done.length;
+  document.getElementById('auditProg').style.width=(all.length?Math.round(done.length/all.length*100):0)+'%';
+}
+
+/* ══════════════════════════════════════════
+   GEO
+══════════════════════════════════════════ */
+function initGEO(){
+  const g=document.getElementById('geoGrid');g.innerHTML='';
+  GEO_DATA.forEach(p=>{
+    const pct=Math.round(p.tasks.filter((_,i)=>!!S.geoState[`${p.platform}-${i}`]).length/p.tasks.length*100);
+    const card=document.createElement('div');card.className='geo-card';
+    card.innerHTML=`<div class="geo-head"><span class="geo-icon">${p.icon}</span><span class="geo-name">${p.platform}</span><span class="geo-pct">${pct}%</span></div><div class="geo-bar"><div class="geo-bar-fill" style="width:${pct}%"></div></div><ul class="checklist">${p.tasks.map((t,i)=>{const key=`${p.platform}-${i}`;return`<li class="${!!S.geoState[key]?'done':''}" data-key="${key}">${t}</li>`;}).join('')}</ul>`;
+    card.querySelectorAll('li').forEach(li=>{
+      li.onclick=()=>{const d=li.classList.toggle('done');S.geoState[li.dataset.key]=d;if(d)addXP(5,'GEO task completed');save();updateGEOStats();refresh();};
+    });
+    g.appendChild(card);
+  });
+  updateGEOStats();
+}
+function updateGEOStats(){
+  const all=document.querySelectorAll('#geoGrid li');
+  const done=document.querySelectorAll('#geoGrid li.done');
+  const pct=all.length?Math.round(done.length/all.length*100):0;
+  document.getElementById('gDone').textContent=done.length;
+  document.getElementById('gTotal').textContent=all.length;
+  document.getElementById('gPct').textContent=pct+'%';
+  document.querySelectorAll('.geo-card').forEach(card=>{
+    const a=card.querySelectorAll('li'),d=card.querySelectorAll('li.done');
+    const p=a.length?Math.round(d.length/a.length*100):0;
+    card.querySelector('.geo-pct').textContent=p+'%';
+    card.querySelector('.geo-bar-fill').style.width=p+'%';
+  });
+}
+
+/* ══════════════════════════════════════════
+   TOOLS
+══════════════════════════════════════════ */
+function initTools(){
+  const g=document.getElementById('toolsGrid');g.innerHTML='';
+  TOOLS_DATA.forEach(t=>{
+    const lv=S.toolProficiency[t.id]||0;
+    const card=document.createElement('div');card.className='tool-card';
+    card.innerHTML=`
+      <div class="tool-head"><span class="tool-icon">${t.icon}</span><div><div class="tool-name">${t.name}</div><div class="tool-cat">${t.cat}</div></div></div>
+      <div class="tool-desc">${t.desc}</div>
+      <div class="tool-ftrs">${t.ftrs.map(f=>`<span class="tool-tag">${f}</span>`).join('')}</div>
+      <div class="prof-row"><span class="prof-lbl">Proficiency:</span><div class="pdots">${[1,2,3,4,5].map(n=>`<div class="pdot${n<=lv?' lit':''}" data-lv="${n}" data-tid="${t.id}"></div>`).join('')}</div></div>
+      <a href="${t.url}" target="_blank" rel="noopener" class="btn btn-g btn-sm" style="text-decoration:none;margin-top:auto">🔗 Open Tool</a>`;
+    card.querySelectorAll('.pdot').forEach(dot=>{
+      dot.onclick=()=>{
+        const l=+dot.dataset.lv,tid=dot.dataset.tid;
+        S.toolProficiency[tid]=l;save();
+        card.querySelectorAll('.pdot').forEach((d,i)=>d.classList.toggle('lit',i<l));
+        addXP(10,`Proficiency: ${t.name}`);toast(`${t.name}: ${'★'.repeat(l)}${'☆'.repeat(5-l)}`,'i');
+      };
+    });
+    g.appendChild(card);
+  });
+}
+
+/* ══════════════════════════════════════════
+   PORTFOLIO
+══════════════════════════════════════════ */
+let pfF='all';
+function initPortfolio(){
+  document.getElementById('addPF').onclick=()=>document.getElementById('pfForm').classList.toggle('hidden');
+  document.getElementById('savePF').onclick=savePF;
+  document.getElementById('cancelPF').onclick=()=>document.getElementById('pfForm').classList.add('hidden');
+  document.querySelectorAll('.pf-f').forEach(btn=>{
+    btn.onclick=()=>{document.querySelectorAll('.pf-f').forEach(b=>b.classList.remove('active'));btn.classList.add('active');pfF=btn.dataset.f;renderPF();};
+  });
+  renderPF();
+}
+function savePF(){
+  const t=document.getElementById('pfTitle').value.trim();if(!t){toast('Enter a title','w');return;}
+  S.portfolioItems.push({id:uid(),title:t,type:document.getElementById('pfType').value,desc:document.getElementById('pfDesc').value.trim(),url:document.getElementById('pfUrl').value.trim(),date:document.getElementById('pfDate').value});
+  document.getElementById('pfForm').classList.add('hidden');
+  ['pfTitle','pfDesc','pfUrl','pfDate'].forEach(id=>document.getElementById(id).value='');
+  addXP(25,'Portfolio item added');addAct('💼',`Portfolio: ${t}`);save();renderPF();toast('Portfolio item saved! 💼','s');
+}
+function renderPF(){
+  const g=document.getElementById('pfGrid');g.innerHTML='';
+  const items=pfF==='all'?S.portfolioItems:S.portfolioItems.filter(i=>i.type===pfF);
+  if(!items.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;padding:2rem">No items in this category.</div>';return;}
+  const ti={audit:'🔍','case-study':'📈',report:'📄',certificate:'🏆',resume:'📋',other:'📁'};
+  items.forEach(item=>{
+    const d=document.createElement('div');d.className='pf-card';
+    d.innerHTML=`<div class="pf-type">${ti[item.type]||'📁'} ${item.type.replace('-',' ')}</div><div class="pf-title">${item.title}</div>${item.desc?`<div class="pf-desc">${item.desc}</div>`:''}<div class="pf-date">${item.date?'📅 '+fmtDate(item.date):''}</div><div style="display:flex;gap:.4rem;margin-top:.5rem">${item.url?`<a href="${item.url}" target="_blank" rel="noopener" class="btn btn-g btn-sm" style="text-decoration:none">🔗 View</a>`:''}<button class="btn btn-danger btn-sm dl-pf" data-id="${item.id}">🗑</button></div>`;
+    d.querySelector('.dl-pf').onclick=async()=>{const ok=await confirm2(`Delete "${item.title}"?`);if(ok){S.portfolioItems=S.portfolioItems.filter(x=>x.id!==item.id);save();renderPF();}};
+    g.appendChild(d);
+  });
+}
+
+/* ══════════════════════════════════════════
+   ANALYTICS
+══════════════════════════════════════════ */
+function initAnalytics(){
+  drawCharts();
+  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)drawCharts();});},{threshold:.1}).observe(document.getElementById('analytics'));
+}
+function drawCharts(){
+  const mu='#8888aa';
+  drawDonut('cMod',[S.completedModules.length,MODULES.length-S.completedModules.length],['Done','Left'],['#6c63ff','#22222f'],`${S.completedModules.length}/${MODULES.length}`,mu);
+  const xh=S.xpHistory.slice(-10);
+  drawLine('cXP',xh.map(h=>h.date.slice(5)),xh.map(h=>h.xp),'#6c63ff',mu);
+  const sc=[0,0,0,0];S.interviewHistory.forEach(h=>{if(h.score>=1&&h.score<=4)sc[h.score-1]++;});
+  drawBar('cInt',['Missed','Partial','Good','Nailed!'],sc,['#ff6b6b','#ffd166','#06d6a0','#00d4aa'],mu);
+  const top=TOOLS_DATA.slice(0,7);
+  drawBar('cTools',top.map(t=>t.name.split(' ')[0]),top.map(t=>S.toolProficiency[t.id]||0),'#6c63ff',mu,5);
+}
+function drawDonut(id,vals,labels,colors,ct,mu){
+  const c=document.getElementById(id);if(!c)return;c.width=c.offsetWidth||300;c.height=190;
+  const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+  const total=vals.reduce((a,b)=>a+b,0)||1,cx=c.width/2,cy=88,r=64,ri=42;
+  let a=-Math.PI/2;
+  vals.forEach((v,i)=>{const s=(v/total)*Math.PI*2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,r,a,a+s);x.closePath();x.fillStyle=colors[i];x.fill();a+=s;});
+  x.beginPath();x.arc(cx,cy,ri,0,Math.PI*2);x.fillStyle='#1a1a24';x.fill();
+  x.fillStyle=colors[0];x.font='bold 14px Segoe UI,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ct,cx,cy);
+  labels.forEach((l,i)=>{const y=175,px=cx+(i===0?-50:10);x.fillStyle=colors[i];x.fillRect(px,y-4,9,9);x.fillStyle=mu;x.font='11px Segoe UI,sans-serif';x.textAlign='left';x.fillText(l+': '+vals[i],px+13,y+1);});
+}
+function drawLine(id,labels,vals,color,mu){
+  const c=document.getElementById(id);if(!c)return;c.width=c.offsetWidth||400;c.height=190;
+  const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+  if(!vals.length){x.fillStyle=mu;x.font='13px Segoe UI,sans-serif';x.textAlign='center';x.fillText('No data yet',c.width/2,90);return;}
+  const p={t:20,r:15,b:38,l:42},w=c.width-p.l-p.r,h=c.height-p.t-p.b,max=Math.max(...vals,1);
+  for(let i=0;i<=4;i++){const y=p.t+h-(i/4)*h;x.strokeStyle='rgba(255,255,255,0.05)';x.lineWidth=1;x.beginPath();x.moveTo(p.l,y);x.lineTo(p.l+w,y);x.stroke();x.fillStyle=mu;x.font='10px Segoe UI';x.textAlign='right';x.fillText(Math.round((max/4)*i),p.l-4,y+3);}
+  const pts=vals.map((v,i)=>({x:p.l+(i/Math.max(vals.length-1,1))*w,y:p.t+h-(v/max)*h}));
+  const g=x.createLinearGradient(0,p.t,0,p.t+h);g.addColorStop(0,color+'55');g.addColorStop(1,color+'00');
+  x.beginPath();x.moveTo(pts[0].x,p.t+h);pts.forEach(p2=>x.lineTo(p2.x,p2.y));x.lineTo(pts[pts.length-1].x,p.t+h);x.closePath();x.fillStyle=g;x.fill();
+  x.beginPath();x.strokeStyle=color;x.lineWidth=2.5;x.lineJoin='round';pts.forEach((p2,i)=>i===0?x.moveTo(p2.x,p2.y):x.lineTo(p2.x,p2.y));x.stroke();
+  pts.forEach(p2=>{x.beginPath();x.arc(p2.x,p2.y,3.5,0,Math.PI*2);x.fillStyle=color;x.fill();});
+  labels.forEach((l,i)=>{x.fillStyle=mu;x.font='10px Segoe UI';x.textAlign='center';x.fillText(l,pts[i].x,c.height-6);});
+}
+function drawBar(id,labels,vals,colors,mu,maxV){
+  const c=document.getElementById(id);if(!c)return;c.width=c.offsetWidth||400;c.height=190;
+  const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+  const p={t:20,r:15,b:38,l:35},w=c.width-p.l-p.r,h=c.height-p.t-p.b,max=maxV||Math.max(...vals,1);
+  const bw=(w/labels.length)*.6,gap=(w/labels.length)*.4;
+  for(let i=0;i<=4;i++){const y=p.t+h-(i/4)*h;x.strokeStyle='rgba(255,255,255,0.05)';x.lineWidth=1;x.beginPath();x.moveTo(p.l,y);x.lineTo(p.l+w,y);x.stroke();x.fillStyle=mu;x.font='10px Segoe UI';x.textAlign='right';x.fillText(Math.round((max/4)*i),p.l-3,y+3);}
+  labels.forEach((l,i)=>{
+    const px=p.l+i*(bw+gap)+gap/2,bh=(vals[i]/max)*h,py=p.t+h-bh;
+    const col=Array.isArray(colors)?colors[i%colors.length]:colors;
+    x.fillStyle=col+'aa';if(x.roundRect)x.roundRect(px,py,bw,bh,[3,3,0,0]);else x.rect(px,py,bw,bh);x.fill();
+    if(vals[i]>0){x.fillStyle=col;x.font='bold 10px Segoe UI';x.textAlign='center';x.fillText(vals[i],px+bw/2,py-4);}
+    x.fillStyle=mu;x.font='10px Segoe UI';x.textAlign='center';x.fillText(l.length>6?l.slice(0,6)+'…':l,px+bw/2,c.height-6);
+  });
+}
+
+/* ══════════════════════════════════════════
+   SETTINGS
+══════════════════════════════════════════ */
+function initSettings(){
+  document.getElementById('themeToggle').onclick=function(){this.classList.toggle('on');toast('Customize CSS :root vars for full theme control','i');};
+  document.querySelectorAll('#accentSwatches button').forEach(btn=>{
+    btn.onclick=()=>{
+      document.documentElement.style.setProperty('--accent',btn.dataset.c);
+      document.querySelectorAll('#accentSwatches button').forEach(b=>b.style.border='2px solid transparent');
+      btn.style.border='2px solid white';toast('Accent updated!','s');
+    };
+  });
+  document.getElementById('exportBtn').onclick=()=>{
+    const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');
+    a.href=url;a.download=`seo-academy-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);toast('Progress exported! 📦','s');
+  };
+  document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+  document.getElementById('importFile').onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();r.onload=ev=>{try{S={...DEF,...JSON.parse(ev.target.result)};save();toast('Imported! Reloading…','s');setTimeout(()=>location.reload(),800);}catch{toast('Invalid JSON file','e');}};r.readAsText(f);
+  };
+  document.getElementById('resetBtn').onclick=async()=>{
+    const ok=await confirm2('⚠️ Reset ALL progress permanently? This cannot be undone.');
+    if(ok){localStorage.removeItem(SKEY);toast('Reset complete. Reloading…','i');setTimeout(()=>location.reload(),800);}
+  };
+}
+
+/* ══════════════════════════════════════════
+   NAV SMOOTH SCROLL
+══════════════════════════════════════════ */
+function initNav(){
+  document.querySelectorAll('.nav a').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+}
+
+/* ══════════════════════════════════════════
+   SKILL BAR ANIMATION (for reference content)
+══════════════════════════════════════════ */
+function initSkillBars(){
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.fill').forEach(f=>{const w=f.getAttribute('data-w');if(w){f.style.width='0';setTimeout(()=>f.style.width=w,50);}});});},{threshold:.1});
+  document.querySelectorAll('.skill-bar').forEach(b=>obs.observe(b));
+}
+
+/* ══════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  load();checkStreak();
+  initNav();initGoals();initModules();initPlanner();initAssignments();initInterview();initAudit();initGEO();initTools();initPortfolio();initAnalytics();initSettings();initSkillBars();
+  refresh();
+  console.log('%c⚡ SEO Mastery Academy 2026','color:#6c63ff;font-weight:800;font-size:14px');
+});
+</script>
+</body>
+</html>
